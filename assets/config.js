@@ -10,7 +10,7 @@ window.APPS_SCRIPT_URL = '';
    PROVINCES: 34 đơn vị hành chính cấp tỉnh từ 01/7/2025 (Nghị quyết 202/2025/QH15 ngày 12/6/2025),
    kèm vùng sales (Bắc / Trung, gồm Tây Nguyên / Nam), tên tỉnh cũ (former) và cách gõ tắt (alias). */
 window.ANDUOR_CFG = window.ANDUOR_CFG || {
-  legalAsOf: '2026-11-15',
+  legalAsOf: '2026-12-11',
   provinces: [
     { name: 'TP. Hà Nội', region: 'Bắc', former: [], alias: ['Hà Nội', 'Thành phố Hà Nội', 'HN'] },
     { name: 'TP. Hải Phòng', region: 'Bắc', former: ['Hải Dương'], alias: ['Hải Phòng', 'Thành phố Hải Phòng', 'HP'] },

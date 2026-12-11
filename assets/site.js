@@ -47,13 +47,8 @@
     if (typeof updateSurvey === 'function') updateSurvey();
   }
 
-  var lg = d.querySelector('.lang');
-  var start = null;
-  try { start = localStorage.getItem('anduor-lang'); } catch (e) {}
-  if (LANGS.indexOf(start) < 0) {
-    start = (navigator.language || '').toLowerCase().startsWith('vi') ? 'vi' : 'vi';
-    /* Trang mặc định tiếng Việt; người dùng vẫn đổi EN được. */
-  }
+  var lg = null; /* Không còn nút chuyển ngôn ngữ. */
+  var start = 'vi'; /* Chỉ tiếng Việt. */
   applyLang(start);
   if (lg) {
     lg.addEventListener('click', function (e) {
@@ -224,12 +219,10 @@
 
   function T(en, vi) { return I18N ? I18N.t(en, vi, lang()) : (lang() === 'en' ? en : vi); }
   /* Tạo một span cho mỗi ngôn ngữ; CSS chỉ hiện span của ngôn ngữ đang chọn. */
+  /* Chỉ tiếng Việt: mọi thông báo của form chỉ còn bản tiếng Việt. */
   function biSpan(en, vi) {
     var f = d.createDocumentFragment();
-    LANGS.forEach(function (l) {
-      var txt = I18N ? I18N.t(en, vi, l) : (l === 'en' ? en : vi);
-      var s = d.createElement('span'); s.lang = I18N ? I18N.htmlLang(l) : l; s.setAttribute('data-l', l); s.textContent = txt; f.appendChild(s);
-    });
+    var s = d.createElement('span'); s.textContent = vi; f.appendChild(s);
     return f;
   }
   function hasGas() {

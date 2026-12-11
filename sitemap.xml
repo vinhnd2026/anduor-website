@@ -1,7 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://anduor.com/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://anduor.com/triet-ly.html</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://anduor.com/chinh-sach-bao-mat.html</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://anduor.com/dieu-khoan.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://anduor.com/</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://anduor.com/triet-ly.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://anduor.com/bai-viet/</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://anduor.com/bai-viet/dien-mat-troi-mai-nha-tu-san-tu-tieu.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://anduor.com/bai-viet/pin-luu-tru-bess-gio-cao-diem.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://anduor.com/bai-viet/bong-che-anh-huong-san-luong.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://anduor.com/bai-viet/doc-bao-gia-dien-mat-troi-14-muc.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://anduor.com/bai-viet/dien-mat-troi-cho-kho-lanh-sieu-thi-nha-may-xuat-khau.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://anduor.com/bai-viet/mat-dien-he-nao-con-chay.html</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://anduor.com/chinh-sach-bao-mat.html</loc><lastmod>2026-12-11</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://anduor.com/dieu-khoan.html</loc><lastmod>2026-12-11</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
 </urlset>

@@ -777,3 +777,32 @@ cite.tao-cite{display:inline-flex}
   .lang button{min-width:31px;min-height:38px;padding:0 2px;font-size:12px;letter-spacing:-.01em}
   .mnav-btn{width:40px}
 }
+
+/* ===== v4.0: hero ảnh ngày/đêm, thẻ sản phẩm, thẻ bài viết, trang bài viết ===== */
+.hero-full{position:relative;overflow:hidden;background:#24143A;min-height:560px;display:flex;align-items:center}
+.hero-photo{position:absolute;inset:0}
+.hero-photo-img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.hero-full::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(36,20,58,.90) 0%,rgba(36,20,58,.74) 42%,rgba(36,20,58,.28) 70%,rgba(36,20,58,.18) 100%);z-index:0}
+.hero-full>.wrap{position:relative;z-index:1}
+.hero-full .hero-text{grid-column:span 7}
+.hdr-cta{white-space:nowrap;padding:10px 18px;margin-left:8px}
+@media (max-width:899px){.hero-full{min-height:0}.hero-full::after{background:linear-gradient(180deg,rgba(36,20,58,.55) 0%,rgba(36,20,58,.82) 55%,rgba(36,20,58,.93) 100%)}.hero-photo-img{object-position:68% center}.hdr-cta{display:none}}
+.prod-cards,.art-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.prod-card,.art-card{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--surface)}
+.prod-card h3,.art-card h3{font-size:20px;line-height:28px;margin:0 0 10px}
+.prod-card p,.art-card p{margin:0 0 12px}
+.prod-card p:last-child,.art-card p:last-child{margin-bottom:0}
+.art-card h3 a{color:inherit;text-decoration:none}
+.art-card h3 a:hover{text-decoration:underline}
+@media (max-width:899px){.prod-cards,.art-cards{grid-template-columns:1fr}}
+.domains-short{padding-block:48px}
+.article{max-width:760px;margin:0 auto;padding:48px 20px 64px}
+.article h1{font-size:34px;line-height:44px;margin:12px 0 8px}
+.article h2{font-size:24px;line-height:32px;margin:36px 0 12px}
+.article p,.article li{font-size:17px;line-height:28px}
+.article figure{margin:24px 0}
+.article figure img{width:100%;height:auto;border-radius:16px;display:block}
+.article figcaption{font-size:14px;line-height:22px;color:var(--muted);margin-top:8px}
+.article .cta-box{border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:40px;background:var(--surface)}
+.article .related{border-top:1px solid var(--line);margin-top:40px;padding-top:24px}
+.breadcrumb{font-size:14px}
