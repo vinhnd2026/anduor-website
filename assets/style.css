@@ -887,12 +887,12 @@ a{color:var(--blue)}
 .hero-full{position:relative;overflow:hidden;background:#1A1A1A;color:#FFFFFF;isolation:isolate}
 .hero-bg-pic{position:absolute;inset:0;z-index:0}
 .hero-bg-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-.hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,10,10,.82) 0,rgba(10,10,10,.68) 45%,rgba(10,10,10,.38) 70%,rgba(10,10,10,.22) 100%)}
+.hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,10,10,.88) 0,rgba(10,10,10,.76) 45%,rgba(10,10,10,.48) 70%,rgba(10,10,10,.30) 100%)}
 .hero-full>.wrap{position:relative;z-index:2}
 @media (min-width:900px){.hero-full{min-height:calc(100vh - 116px);padding-block:96px}}
 @media (max-width:899px){
   .hero-full{padding-block:48px 56px}
-  .hero-shade{background:linear-gradient(180deg,rgba(10,10,10,.55) 0,rgba(10,10,10,.78) 55%,rgba(10,10,10,.85) 100%)}
+  .hero-shade{background:linear-gradient(180deg,rgba(10,10,10,.62) 0,rgba(10,10,10,.84) 55%,rgba(10,10,10,.88) 100%)}
 }
 .hero-full .display{color:#FFFFFF;font-size:clamp(40px,5.6vw,68px);line-height:1.08}
 .hero-full .msg{color:#FFFFFF}
