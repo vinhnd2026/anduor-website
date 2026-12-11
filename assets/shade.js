@@ -2,7 +2,7 @@
    v3.16: ánh nắng trên tấm pin theo độ cao và hướng mặt trời (mô hình trời quang), chọn vùng Bắc / Trung / Nam. */
 (function () {
   'use strict';
-  if (!document.getElementById('sky') || !document.getElementById('roof')) return;
+  if (!document.getElementById('roof')) return;
   var SVGNS = 'http://www.w3.org/2000/svg';
   function svgEl(tag, attrs, parent) {
     var n = document.createElementNS(SVGNS, tag);
@@ -101,89 +101,6 @@
   function fmtTime(h) {
     var m = Math.round(h * 60), hh = Math.floor(m / 60), mm = m % 60;
     return (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
-  }
-
-  /* ---------- Bầu trời ---------- */
-  var sky = document.getElementById('sky');
-  var C = 220, R = 140;
-  function skyXY(alt, az) {
-    var r = R * (90 - alt) / 90;
-    return [C + r * Math.sin(az * RAD), C - r * Math.cos(az * RAD)];
-  }
-  function trigram(parent, cx, cy, lines, w, cls) {
-    var s = w / 30;
-    var g = svgEl('g', { 'class': cls, transform: 'translate(' + (cx - w / 2).toFixed(2) + ' ' + (cy - 13 * s).toFixed(2) + ')' }, parent);
-    lines.forEach(function (v, i) {
-      var y = i * 10 * s;
-      if (v) svgEl('rect', { x: 0, y: y, width: 30 * s, height: 6 * s }, g);
-      else {
-        svgEl('rect', { x: 0, y: y, width: 12 * s, height: 6 * s }, g);
-        svgEl('rect', { x: 18 * s, y: y, width: 12 * s, height: 6 * s }, g);
-      }
-    });
-    return g;
-  }
-  (function buildSky() {
-    var g = svgEl('g', {}, sky);
-    svgEl('circle', { cx: C, cy: C, r: R, 'class': 'sky-horizon' }, g);
-    [30, 60].forEach(function (a) { svgEl('circle', { cx: C, cy: C, r: R * (90 - a) / 90, 'class': 'sky-ring' }, g); });
-    [[60, R * 30 / 90], [30, R * 60 / 90]].forEach(function (p) {
-      var t = svgEl('text', { x: C + 5, y: C - p[1] - 4, 'class': 'sky-ring-label' }, g);
-      t.textContent = p[0] + '°';
-    });
-    for (var a = 0; a < 360; a += 15) {
-      var major = a % 45 === 0, r1 = R + 3, r2 = R + (major ? 12 : 7);
-      svgEl('line', {
-        x1: C + r1 * Math.sin(a * RAD), y1: C - r1 * Math.cos(a * RAD),
-        x2: C + r2 * Math.sin(a * RAD), y2: C - r2 * Math.cos(a * RAD),
-        'class': major ? 'tick major' : 'tick'
-      }, g);
-    }
-    [['Bắc', 0, 'N'], ['Đông', 90, 'E'], ['Nam', 180, 'S'], ['Tây', 270, 'W']].forEach(function (p) {
-      var r = R - 16;
-      var t = svgEl('text', { x: C + r * Math.sin(p[1] * RAD), y: C - r * Math.cos(p[1] * RAD) + 4, 'text-anchor': 'middle', 'class': 'sky-card' }, g);
-      biText(t, { vi: p[0], en: p[2] });
-    });
-    /* Bát quái đã chuyển sang trang Triết lý, không vẽ trên biểu đồ. */
-  })();
-  var skyRefs = svgEl('g', {}, sky);
-  var skySel = svgEl('g', {}, sky);
-  var sunDot = svgEl('circle', { r: 10, 'class': 'sun-dot', cx: C, cy: C }, sky);
-
-  function pathPoints(lat, decl) {
-    var pts = [];
-    for (var h = 4; h <= 20.0001; h += 0.05) {
-      var p = sunPos(lat, decl, h);
-      if (p.alt >= 0) pts.push(skyXY(p.alt, p.az));
-    }
-    return pts;
-  }
-  function toD(pts) {
-    return pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' ');
-  }
-  function drawSky(lat, decl, pos) {
-    skyRefs.replaceChildren();
-    skySel.replaceChildren();
-    [23.44, -23.44].forEach(function (d) { svgEl('path', { d: toD(pathPoints(lat, d)), 'class': 'path-ref' }, skyRefs); });
-    svgEl('path', { d: toD(pathPoints(lat, decl)), 'class': 'path-sel' }, skySel);
-    for (var h = 6; h <= 18; h++) {
-      var p = sunPos(lat, decl, h);
-      if (p.alt <= 0) continue;
-      var xy = skyXY(p.alt, p.az);
-      svgEl('circle', { cx: xy[0].toFixed(1), cy: xy[1].toFixed(1), r: 2.5, 'class': 'hour-dot' }, skySel);
-      if (h === 9 || h === 12 || h === 15) {
-        var t = svgEl('text', { x: (xy[0] + 7).toFixed(1), y: (xy[1] + 14).toFixed(1), 'class': 'hour-label' }, skySel);
-        t.textContent = h + 'h';
-      }
-    }
-    if (pos.alt > 0) {
-      var s = skyXY(pos.alt, pos.az);
-      sunDot.setAttribute('cx', s[0].toFixed(1));
-      sunDot.setAttribute('cy', s[1].toFixed(1));
-      sunDot.style.display = '';
-    } else {
-      sunDot.style.display = 'none';
-    }
   }
 
   /* ---------- Mái nhà và bóng đổ ---------- */
@@ -356,7 +273,7 @@
   })();
 
   /* ---------- Điều khiển ---------- */
-  var state = { city: 'hcm', day: 'today', layout: 'full', t: 9.5 };
+  var state = { city: 'hcm', day: 'dong', layout: 'full', t: 9.5 };
   var readEl = document.getElementById('sun-read');
   var tInput = document.getElementById('t');
   var tOut = document.getElementById('t-out');
@@ -366,11 +283,14 @@
 
   (function initDefaults() {
     var d = vnNow();
+    // Lựa chọn 'Hôm nay' đã bỏ khỏi giao diện — chỉ dùng khi phần tử còn tồn tại.
     var todayLab = document.getElementById('today-label');
-    var dd = d.getUTCDate() + '/' + (d.getUTCMonth() + 1);
-    todayLab.dataset.vi = 'Hôm nay, ' + dd;
-    todayLab.dataset.en = 'Today, ' + dd;
-    todayLab.textContent = todayLab.dataset[lang()] || todayLab.dataset.vi;
+    if (todayLab) {
+      var dd = d.getUTCDate() + '/' + (d.getUTCMonth() + 1);
+      todayLab.dataset.vi = 'Hôm nay, ' + dd;
+      todayLab.dataset.en = 'Today, ' + dd;
+      todayLab.textContent = todayLab.dataset[lang()] || todayLab.dataset.vi;
+    }
     /* Giờ đồng hồ UTC+7 đổi sang giờ mặt trời của vùng mặc định (kinh độ + phương trình thời gian). */
     var h = solarFromClock(d.getUTCHours() + d.getUTCMinutes() / 60, CITIES[state.city].lon, dayOfYearVN());
     state.t = (h >= 6.5 && h <= 17.5) ? Math.round(h * 4) / 4 : 9.5;
@@ -434,6 +354,103 @@
     }
   }
 
+  // --- Hiệu ứng ánh sáng trên ảnh mái thật + vòng cung mặt trời ---
+  var arcSun = document.getElementById('arc-sun');
+  var arcLabel = document.getElementById('arc-label');
+  var stageCount = document.getElementById('stage-count');
+  var bandRod = document.getElementById('band-rod');
+  var bandTank = document.getElementById('band-tank');
+  var gradRod = document.getElementById('shade-grad-rod');
+  var gradTank = document.getElementById('shade-grad-tank');
+  // Tỉ lệ ảnh 1200 px ~ 28 m mái chụp từ trên cao (ước tính, chỉ để vẽ vệt bóng).
+  var PX_PER_M = 42;
+  function setBand(el, grad, ax, ay, dx, dy, len, halfW) {
+    var px = -dy, py = dx;
+    var ex = ax + dx * len, ey = ay + dy * len;
+    el.setAttribute('points', [[ax + px * halfW, ay + py * halfW], [ex + px * halfW, ey + py * halfW],
+      [ex - px * halfW, ey - py * halfW], [ax - px * halfW, ay - py * halfW]]
+      .map(function (p) { return p[0].toFixed(0) + ',' + p[1].toFixed(0); }).join(' '));
+    if (grad) {
+      grad.setAttribute('x1', ax); grad.setAttribute('y1', ay);
+      grad.setAttribute('x2', ex.toFixed(0)); grad.setAttribute('y2', ey.toFixed(0));
+    }
+  }
+  function renderStage(pos, shaded, idxs) {
+    var frac = Math.max(0, Math.min(1, (state.t - 6) / 12));
+    var ax = 40 + 520 * frac, ay = 92 - 64 * Math.sin(Math.PI * frac);
+    if (arcSun) {
+      if (pos.alt > 0) {
+        arcSun.setAttribute('cx', ax.toFixed(0)); arcSun.setAttribute('cy', ay.toFixed(0));
+        arcSun.style.display = '';
+      } else arcSun.style.display = 'none';
+    }
+    if (arcLabel) {
+      arcLabel.textContent = fmtTime(state.t) + (pos.alt > 0 ? ' · cao ' + Math.round(pos.alt) + '°' : ' · dưới chân trời');
+      arcLabel.setAttribute('x', Math.max(64, Math.min(536, ax)).toFixed(0));
+      arcLabel.setAttribute('y', Math.max(16, ay - 20).toFixed(0));
+    }
+    if (stageCount) {
+      stageCount.textContent = pos.alt > 0
+        ? fmtTime(state.t) + ' · ' + shaded.size + ' trong ' + idxs.length + ' tấm đang bị che'
+        : fmtTime(state.t) + ' · Mặt trời dưới đường chân trời';
+    }
+    var show = pos.alt > 0.5 && bandRod && bandTank;
+    if (bandRod) bandRod.style.display = show ? '' : 'none';
+    if (bandTank) bandTank.style.display = show ? '' : 'none';
+    if (show) {
+      var k = Math.min(1 / Math.tan(pos.alt * RAD), 60);
+      var dx = -Math.sin(pos.az * RAD), dy = Math.cos(pos.az * RAD);
+      var n = Math.sqrt(dx * dx + dy * dy) || 1; dx /= n; dy /= n;
+      // Kim thu sét cao 7 m, bồn nước cao 2,6 m — vệt bóng dài theo 1/tan(góc cao).
+      setBand(bandRod, gradRod, 690, 130, dx, dy, Math.min(k * 7 * PX_PER_M, 720), 55);
+      setBand(bandTank, gradTank, 250, 110, dx, dy, Math.min(k * 2.6 * PX_PER_M, 300), 34);
+    }
+  }
+  // --- 3 thẻ kết luận: mọi con số đều tính lại từ mô hình trên cùng mái mẫu ---
+  var conclCache = '';
+  function renderConcl(lat, decl, shaded, idxs) {
+    var geoEl = document.getElementById('concl-geo');
+    if (!geoEl) return;
+    var key = state.city + '|' + state.day;
+    var ex = excludedFor(state.city);
+    var avoidIdx = allIdx.filter(function (i) { return !ex.has(i); });
+    if (key !== conclCache) {
+      conclCache = key;
+      var dayVi = DAY_NAMES[state.day].vi;
+      var geoVals = ['hn', 'dn', 'hcm'].map(function (ck) { return shadedHours(CITIES[ck].lat, decl, allIdx, 9, 15); });
+      var geoParts = ['hn', 'dn', 'hcm'].map(function (ck, i) {
+        var v = vnNum(geoVals[i], 1);
+        var lab = CITIES[ck].name.vi;
+        return ck === state.city ? '<strong>' + lab + ' ' + v + '</strong>' : lab + ' ' + v;
+      });
+      // Kết luận theo đúng con số vừa tính: có ngày ba vùng cho cùng một con số.
+      var geoSame = geoVals.every(function (v) { return vnNum(v, 1) === vnNum(geoVals[0], 1); });
+      geoEl.innerHTML = 'Cùng ngày ' + dayVi + ', xếp kín mái, khung 09:00–15:00: ' + geoParts.join(' · ') + ' giờ·tấm bị che. ' +
+        (geoSame ? 'Cùng một mái, cùng một ngày, ba vùng cho cùng một con số — ngày này, vĩ độ hầu như không đổi số tấm bị che.'
+                 : 'Cùng một mái, ba vùng cho ba con số khác nhau — vị trí địa lý đổi cả hướng lẫn độ dài bóng.');
+      var seasonNames = { he: 'Hạ chí', xuan: 'Xuân phân', dong: 'Đông chí' };
+      var seasonVals = ['he', 'xuan', 'dong'].map(function (dk) { return { k: dk, v: shadedHours(lat, DAYS[dk], allIdx, 9, 15) }; });
+      var seasonParts = seasonVals.map(function (sv) {
+        var v = vnNum(sv.v, 1);
+        return sv.k === state.day ? '<strong>' + seasonNames[sv.k] + ' ' + v + '</strong>' : seasonNames[sv.k] + ' ' + v;
+      });
+      // Bóng dài nhất vào đông chí nhưng số tấm bị che lại phụ thuộc hướng bóng:
+      // hạ chí mặt trời qua phía Bắc đỉnh đầu nên bóng đổ về phía Nam, qua dàn pin.
+      var sMax = seasonVals[0], sMin = seasonVals[0];
+      seasonVals.forEach(function (sv) { if (sv.v > sMax.v) sMax = sv; if (sv.v < sMin.v) sMin = sv; });
+      var seasonTail = (sMax.k === 'he' && sMin.k === 'dong')
+        ? ' Bóng dài nhất vào đông chí, ngắn nhất vào hạ chí — nhưng số tấm bị che lại ngược lại: hạ chí che nhiều nhất, đông chí che ít nhất, vì hướng bóng mới quyết định tấm nào bị che.'
+        : ' ' + seasonNames[sMax.k] + ' che nhiều nhất, ' + seasonNames[sMin.k] + ' che ít nhất — bóng dài hay ngắn chưa đủ, hướng bóng mới quyết định tấm nào bị che.';
+      document.getElementById('concl-season').innerHTML = 'Tại ' + cityName(state.city) + ', xếp kín mái, khung 09:00–15:00: ' + seasonParts.join(' · ') + ' giờ·tấm.' + seasonTail;
+      var gain = shadedHours(lat, decl, allIdx, 9, 15) - shadedHours(lat, decl, avoidIdx, 9, 15);
+      document.getElementById('concl-close').innerHTML = 'Cùng một mái, xếp tránh bóng trong khung 09:00–15:00 giảm <strong>' + vnNum(gain, 1) + ' giờ·tấm bị che</strong> mỗi ngày ' + dayVi + ' so với xếp kín mái. Con số này chỉ tính đúng khi khảo sát mái thật của anh/chị.';
+    }
+    var roofEl = document.getElementById('concl-roof');
+    if (roofEl) {
+      roofEl.innerHTML = 'Bồn nước, kim thu sét và tum thang làm mất <strong>' + ex.size + ' vị trí</strong> trên mái mẫu — xếp tránh bóng chỉ còn <strong>' + avoidIdx.length + ' trong tổng số ' + allIdx.length + ' tấm</strong>. Lúc ' + fmtTime(state.t) + ', <strong>' + shaded.size + ' trong ' + idxs.length + ' tấm</strong> đang bị che.';
+    }
+  }
+
   var tableKey = '';
   function renderTable(lat, decl) {
     var key = state.city + '|' + state.day;
@@ -470,7 +487,6 @@
   function render() {
     var lat = CITIES[state.city].lat, decl = getDecl();
     var pos = sunPos(lat, decl, state.t);
-    drawSky(lat, decl, pos);
     document.querySelectorAll('[data-city]').forEach(function (n) { n.textContent = cityName(state.city); });
 
     var ex = state.layout === 'avoid' ? excludedFor(state.city) : new Set();
@@ -491,6 +507,7 @@
       p.node.setAttribute('class', ex.has(i) ? 'pv removed' : (shaded.has(i) ? 'pv shaded' : 'pv'));
     });
     renderLight(pos, getDayN(), shaded, ex);
+    renderStage(pos, shaded, idxs);
 
     tOut.textContent = fmtTime(state.t);
     if (pos.alt <= 0.5) {
@@ -503,6 +520,7 @@
       });
     }
     renderTable(lat, decl);
+    renderConcl(lat, decl, shaded, idxs);
   }
 
   document.querySelectorAll('input[name="city"], input[name="day"], input[name="layout"]').forEach(function (inp) {
@@ -570,25 +588,7 @@
   tInput.addEventListener('keydown', function () { dragOn(); dragOff(); });
   tInput.addEventListener('blur', function () { if (tWrap) tWrap.classList.remove('dragging'); });
 
-  /* Màn hẹp (≤ 900px, hai hình xếp dọc): đưa thanh kéo xuống ngay dưới hình mái nhà để thấy bóng khi kéo. */
-  var homeParent = tWrap && tWrap.parentNode, homeNext = tWrap && tWrap.nextSibling;
   var roofSvg = document.getElementById('roof');
-  function placeTime() {
-    if (!tWrap || !roofSvg || !roofSvg.isConnected) return;
-    var narrow = window.matchMedia && window.matchMedia('(max-width: 900px)').matches;
-    if (narrow && tWrap.previousElementSibling !== roofSvg) {
-      roofSvg.parentNode.insertBefore(tWrap, roofSvg.nextSibling);
-    } else if (!narrow && tWrap.parentNode !== homeParent) {
-      homeParent.insertBefore(tWrap, homeNext && homeNext.parentNode === homeParent ? homeNext : null);
-    }
-    syncThumb();
-  }
-  placeTime();
-  if (window.matchMedia) {
-    var mq = window.matchMedia('(max-width: 900px)');
-    var onMq = function () { if (roofSvg.isConnected) placeTime(); };
-    if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
-  }
   /* v3.18: tự chạy chậm (vô vi). Một ngày 06:00 → 18:00 trong khoảng 48 giây, thanh kéo chạy theo.
      Chạm, kéo, bấm phím trên thanh kéo hoặc đổi vùng / ngày / cách xếp: tạm dừng, tự chạy lại sau 8 giây không chạm.
      Nút “Tạm dừng” giữ dừng cho đến khi bấm “Tự chạy”. prefers-reduced-motion: không tự chạy (vẫn bấm “Tự chạy” được).
@@ -686,9 +686,6 @@
 
 
   document.addEventListener('anduor-lang', function () {
-    if (!sky.isConnected) return; /* trang đã được thay trong khung */
-    var lab = document.getElementById('today-label');
-    if (lab && lab.dataset.vi) lab.textContent = lab.dataset[lang()] || lab.dataset.vi;
     tableKey = '';
     refreshBi();
     render();
