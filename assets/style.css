@@ -1320,3 +1320,16 @@ a{color:var(--blue)}
   .hero-full .msg{font-size:19px;line-height:27px}
   .hero-full .btn-p,.hero-link{min-height:52px}
 }
+
+/* ===== Mobile 12/12 (Anh duyệt đẩy): thanh trên cùng một dòng (chỉ số điện
+   thoại), nút không xén dấu tiếng Việt, hero đệm trên đủ tránh thanh menu.
+   Chỉ áp dưới 900px, bản PC giữ nguyên. Chữ hero trọn chiều ngang đã có ở
+   khối premium phía trên. ===== */
+@media (max-width:899px){
+  .hero-full{padding-top:88px}
+  .btn{padding-block:12px}
+  .btn,.hero-full .btn-p,.hero-link{line-height:1.3}
+}
+@media (max-width:479px){
+  .topbar-in span:last-child{display:none}
+}
