@@ -230,11 +230,28 @@
   (function buildRoof() {
     var defs = svgEl('defs', {}, roof);
     var pat = svgEl('pattern', { id: 'hatch', width: 5, height: 5, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
-    svgEl('rect', { width: 5, height: 5, style: 'fill:var(--panel)' }, pat);
+    svgEl('rect', { width: 5, height: 5, style: 'fill:#1d2f66' }, pat);
     svgEl('rect', { width: 2, height: 5, style: 'fill:var(--sun)' }, pat);
     var clip = svgEl('clipPath', { id: 'roof-clip' }, defs);
-    svgEl('rect', { x: OX, y: OY, width: ROOF.w * S, height: ROOF.h * S }, clip);
-    svgEl('rect', { x: OX, y: OY, width: ROOF.w * S, height: ROOF.h * S, 'class': 'roof-base' }, roof);
+    svgEl('rect', { x: OX, y: OY, width: ROOF.w * S, height: ROOF.h * S, rx: 10 }, clip);
+    /* Minh họa nghệ thuật: kính pin chuyển màu xanh sâu, nền mái ấm, bóng mềm, quầng nắng ở mép mái. */
+    var pvG = svgEl('linearGradient', { id: 'pv-grad', x1: 0, y1: 0, x2: 1, y2: 1 }, defs);
+    [['0', '#33549e'], ['0.45', '#1d2f66'], ['1', '#141f47']].forEach(function (st) {
+      svgEl('stop', { offset: st[0], 'stop-color': st[1] }, pvG);
+    });
+    var rfG = svgEl('linearGradient', { id: 'roof-grad', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    [['0', '#f4efe4'], ['1', '#e6ddcb']].forEach(function (st) {
+      svgEl('stop', { offset: st[0], 'stop-color': st[1] }, rfG);
+    });
+    var glowG = svgEl('radialGradient', { id: 'sun-glow' }, defs);
+    [['0', '#F4B223', '0.55'], ['0.55', '#E94E1B', '0.22'], ['1', '#E94E1B', '0']].forEach(function (st) {
+      svgEl('stop', { offset: st[0], 'stop-color': st[1], 'stop-opacity': st[2] }, glowG);
+    });
+    var soft = svgEl('filter', { id: 'soft-shadow', x: '-20%', y: '-20%', width: '140%', height: '140%' }, defs);
+    svgEl('feGaussianBlur', { stdDeviation: 1.7 }, soft);
+    var lift = svgEl('filter', { id: 'roof-lift', x: '-10%', y: '-10%', width: '120%', height: '130%' }, defs);
+    svgEl('feDropShadow', { dx: 0, dy: 5, stdDeviation: 6, 'flood-color': '#24143A', 'flood-opacity': 0.20 }, lift);
+    svgEl('rect', { x: OX, y: OY, width: ROOF.w * S, height: ROOF.h * S, rx: 10, fill: 'url(#roof-grad)', filter: 'url(#roof-lift)', 'class': 'roof-base' }, roof);
     /* v3.16: hai dải chuyển màu theo hướng mặt trời (tọa độ của hình), cập nhật mỗi lần vẽ. */
     function grad(id, n, bbox) {
       var g = svgEl('linearGradient', bbox ? { id: id, x1: 0, y1: 0, x2: 1, y2: 0 } : { id: id, gradientUnits: 'userSpaceOnUse', x1: 0, y1: 0, x2: 440, y2: 0 }, defs);
@@ -247,13 +264,14 @@
     LG.glint = grad('pv-glint', 5);     /* vệt sáng chung cả dàn */
   })();
   var roofLight = svgEl('rect', { x: OX, y: OY, width: ROOF.w * S, height: ROOF.h * S, fill: 'url(#roof-sun)', 'class': 'roof-sun' }, roof);
+  var sunGlow = svgEl('circle', { r: 105, fill: 'url(#sun-glow)', 'class': 'sun-glow', opacity: 0 }, roof);
   var gPanels = svgEl('g', {}, roof);
   /* Bóng vẽ TRÊN tấm pin: phần tấm nằm trong đa giác bóng tối lại đúng phần bị che. */
   var gShadow = svgEl('g', { 'clip-path': 'url(#roof-clip)' }, roof);
   var gLight = svgEl('g', { 'class': 'pv-light', 'aria-hidden': 'true' }, roof);
   panels.forEach(function (p) {
     var xy = px(p.x0, p.y0), a = { x: xy[0].toFixed(2), y: xy[1].toFixed(2), width: (PW * S).toFixed(2), height: (PH * S).toFixed(2) };
-    p.node = svgEl('rect', { x: a.x, y: a.y, width: a.width, height: a.height, 'class': 'pv' }, gPanels);
+    p.node = svgEl('rect', { x: a.x, y: a.y, width: a.width, height: a.height, rx: 2, 'class': 'pv' }, gPanels);
     /* Lớp nắng và vệt sáng trên từng tấm; tấm bị che hoặc bị bỏ thì tắt. */
     var g = svgEl('g', { 'class': 'pv-lit' }, gLight);
     svgEl('rect', { x: a.x, y: a.y, width: a.width, height: a.height, fill: 'url(#pv-sun)' }, g);
@@ -263,29 +281,31 @@
   var roofNight = svgEl('rect', { x: OX, y: OY, width: ROOF.w * S, height: ROOF.h * S, 'class': 'roof-night', opacity: 0 }, roof);
   (function buildObstacles() {
     var tum = OBST[0], a = px(tum.poly[0][0], tum.poly[0][1]), b = px(tum.poly[2][0], tum.poly[2][1]);
-    svgEl('rect', { x: a[0], y: a[1], width: b[0] - a[0], height: b[1] - a[1], rx: 2, 'class': 'obst' }, roof);
+    /* Tum thang có mặt bên nhẹ cho có khối. */
+    svgEl('path', { d: 'M' + a[0] + ' ' + b[1] + ' L' + (a[0] + 6) + ' ' + (b[1] + 6) + ' L' + (b[0] + 6) + ' ' + (b[1] + 6) + ' L' + b[0] + ' ' + b[1] + ' Z', 'class': 'obst-side' }, roof);
+    svgEl('path', { d: 'M' + b[0] + ' ' + a[1] + ' L' + (b[0] + 6) + ' ' + (a[1] + 6) + ' L' + (b[0] + 6) + ' ' + (b[1] + 6) + ' L' + b[0] + ' ' + b[1] + ' Z', 'class': 'obst-side' }, roof);
+    svgEl('rect', { x: a[0], y: a[1], width: b[0] - a[0], height: b[1] - a[1], rx: 4, 'class': 'obst obst-top' }, roof);
     var tl = svgEl('text', { x: (a[0] + b[0]) / 2, y: b[1] - 7, 'text-anchor': 'middle', 'class': 'obst-label' }, roof);
     biText(tl, { vi: 'Tum thang', en: 'Stair well' });
     var bon = OBST[1].circle, bc = px(bon.x, bon.y);
-    svgEl('circle', { cx: bc[0], cy: bc[1], r: bon.r * S, 'class': 'obst' }, roof);
-    var kim = OBST[2].circle, kc = px(kim.x, kim.y);
-    svgEl('circle', { cx: kc[0], cy: kc[1], r: 3.5, 'class': 'rod' }, roof);
-    svgEl('line', { x1: kc[0] - 6, y1: 34, x2: kc[0] - 1, y2: kc[1] - 5, 'class': 'leader' }, roof);
-    var kl = svgEl('text', { x: kc[0] - 8, y: 30, 'text-anchor': 'end', 'class': 'obst-label' }, roof);
-    biText(kl, { vi: 'Kim thu sét', en: 'Lightning rod' });
-    svgEl('line', { x1: bc[0] + 4, y1: 34, x2: bc[0], y2: bc[1] - bon.r * S - 2, 'class': 'leader' }, roof);
-    var bl = svgEl('text', { x: bc[0] + 6, y: 30, 'class': 'obst-label' }, roof);
+    svgEl('circle', { cx: bc[0] + 2, cy: bc[1] + 3, r: bon.r * S, 'class': 'obst-side' }, roof);
+    svgEl('circle', { cx: bc[0], cy: bc[1], r: bon.r * S, 'class': 'obst obst-top' }, roof);
+    svgEl('circle', { cx: bc[0] - 3.5, cy: bc[1] - 3.5, r: bon.r * S * 0.42, 'class': 'tank-hi' }, roof);
+    var bl = svgEl('text', { x: bc[0], y: 30, 'text-anchor': 'middle', 'class': 'obst-label' }, roof);
     biText(bl, { vi: 'Bồn nước', en: 'Water tank' });
-    svgEl('path', { d: 'M412 36 L412 12 M406 18 L412 12 L418 18', 'class': 'north' }, roof);
-    var nl = svgEl('text', { x: 402, y: 30, 'text-anchor': 'end', 'class': 'obst-label' }, roof);
-    biText(nl, { vi: 'Bắc', en: 'North' });
+    /* Kim thu sét: nét mảnh + chấm dấu mặt trời/trăng như logo. */
+    var kim = OBST[2].circle, kc = px(kim.x, kim.y);
+    svgEl('line', { x1: kc[0], y1: kc[1], x2: kc[0] - 7, y2: kc[1] - 16, 'class': 'rod-line' }, roof);
+    svgEl('circle', { cx: kc[0] - 8, cy: kc[1] - 19, r: 4.6, 'class': 'rod-sun' }, roof);
+    svgEl('path', { d: 'M' + (kc[0] - 4.6) + ' ' + (kc[1] - 23.4) + ' A 5.2 5.2 0 1 1 ' + (kc[0] - 4.6) + ' ' + (kc[1] - 14.6) + ' A 4.1 5.2 0 1 0 ' + (kc[0] - 4.6) + ' ' + (kc[1] - 23.4) + ' Z', 'class': 'rod-moon' }, roof);
+    var kl = svgEl('text', { x: kc[0] - 16, y: 30, 'text-anchor': 'end', 'class': 'obst-label' }, roof);
+    biText(kl, { vi: 'Kim thu sét', en: 'Lightning rod' });
   })();
 
   /* ---------- Điều khiển ---------- */
   var state = { city: 'hcm', day: 'xuan', layout: 'full', t: 9.5 };
   var readEl = document.getElementById('sun-read');
   var tInput = document.getElementById('t');
-  var tOut = document.getElementById('t-out');
   var statusEl = document.getElementById('sun-status');
 
   (function initDefaults() {
@@ -338,6 +358,12 @@
       { o: 0, c: GL, a: 0 }, { o: Math.max(0, p - w), c: GL, a: 0 }, { o: p, c: GL, a: ga },
       { o: Math.min(1, p + w), c: GL, a: 0 }, { o: 1, c: GL, a: 0 }]);
     roofLight.setAttribute('opacity', lit ? '1' : '0');
+    if (sunGlow) {
+      var gv = sunVector(pos.az), gcx = OX + ROOF.w * S / 2, gcy = OY + ROOF.h * S / 2;
+      sunGlow.setAttribute('cx', (gcx + gv[0] * ROOF.w * S / 2).toFixed(1));
+      sunGlow.setAttribute('cy', (gcy + gv[1] * ROOF.h * S / 2).toFixed(1));
+      sunGlow.setAttribute('opacity', lit ? (0.35 + 0.65 * Math.min(1, cs.g / G_REF)).toFixed(2) : '0');
+    }
     roofNight.setAttribute('opacity', lit ? '0' : '0.38');
     panels.forEach(function (pn, i) {
       var on = lit && !shaded.has(i) && !ex.has(i);
@@ -359,24 +385,9 @@
     }
   }
 
-  // --- Hiệu ứng ánh sáng trên ảnh mái thật + vòng cung mặt trời ---
-  var arcSun = document.getElementById('arc-sun');
-  var arcLabel = document.getElementById('arc-label');
+  // --- Chỗ duy nhất hiển thị giờ và số tấm bị che ---
   var stageCount = document.getElementById('stage-count');
   function renderStage(pos, shaded, idxs) {
-    var frac = Math.max(0, Math.min(1, (state.t - 6) / 12));
-    var ax = 40 + 520 * frac, ay = 92 - 64 * Math.sin(Math.PI * frac);
-    if (arcSun) {
-      if (pos.alt > 0) {
-        arcSun.setAttribute('cx', ax.toFixed(0)); arcSun.setAttribute('cy', ay.toFixed(0));
-        arcSun.style.display = '';
-      } else arcSun.style.display = 'none';
-    }
-    if (arcLabel) {
-      arcLabel.textContent = fmtTime(state.t);
-      arcLabel.setAttribute('x', Math.max(64, Math.min(536, ax)).toFixed(0));
-      arcLabel.setAttribute('y', Math.max(16, ay - 20).toFixed(0));
-    }
     if (stageCount) {
       stageCount.textContent = pos.alt > 0
         ? fmtTime(state.t) + ' · ' + shaded.size + ' trong ' + idxs.length + ' tấm đang bị che'
@@ -388,19 +399,19 @@
     var el = document.getElementById('nang-takeaway');
     var lab = document.getElementById('season-label');
     if (lab) lab.textContent = seasonLabel(state.day);
+    var sec = document.getElementById('nang');
+    if (sec) sec.setAttribute('data-season', state.day);
     if (!el) return;
     var txt;
     if (pos.alt <= 0.5) {
       txt = 'Mặt trời chưa lên — bóng sẽ chạy qua mái khi nắng lên.';
     } else if (state.layout === 'avoid') {
-      txt = 'Lúc ' + fmtTime(state.t) + ', ' + shaded.size + ' trong ' + idxs.length + ' tấm bị bóng che. Cách xếp này bỏ ' + exFull.size + ' chỗ hay bị che vào giờ nắng chính 9–15 giờ, nên ít tấm hơn nhưng tấm còn lại được nắng tốt hơn.';
+      txt = 'Cách xếp này bỏ những chỗ hay bị che vào giờ nắng chính 9–15 giờ, nên ít tấm hơn nhưng tấm còn lại được nắng tốt hơn.';
     } else {
-      txt = 'Lúc ' + fmtTime(state.t) + ', ' + shaded.size + ' trong ' + idxs.length + ' tấm đang bị bóng che. Bấm “Xếp tránh bóng” để bỏ ' + exFull.size + ' chỗ hay bị che vào giờ nắng chính 9–15 giờ.';
+      txt = 'Bấm “Xếp tránh bóng” để bỏ những chỗ hay bị che vào giờ nắng chính 9–15 giờ.';
     }
-    if (state.day === 'xuan' || state.day === 'thu') txt += ' Xuân và thu, đường đi của nắng gần giống nhau.';
     el.textContent = txt;
   }
-
   function render() {
     var lat = CITIES[state.city].lat, decl = getDecl();
     var pos = sunPos(lat, decl, state.t);
@@ -416,7 +427,7 @@
       polys.forEach(function (h) {
         svgEl('polygon', {
           points: h.map(function (p) { var q = px(p[0], p[1]); return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '),
-          'class': 'shadow'
+          'class': 'shadow', filter: 'url(#soft-shadow)'
         }, gShadow);
       });
     }
@@ -427,7 +438,6 @@
     renderLight(pos, getDayN(), shaded, ex);
     renderStage(pos, shaded, idxs);
 
-    tOut.textContent = fmtTime(state.t);
     if (pos.alt <= 0.5) {
       statusEl.textContent = fmtTime(state.t) + pick({ vi: '. Mặt trời đang ở dưới đường chân trời.', en: '. The sun is below the horizon.' });
     } else {
@@ -448,17 +458,12 @@
   /* v3.15: thanh kéo giờ — cập nhật bóng ngay khi kéo (gộp theo khung hình), bong bóng giờ trên nút kéo,
      kéo bằng ngón tay ở mọi điểm trên rãnh, và trên màn hẹp đặt thanh kéo ngay dưới hình mái nhà. */
   var tWrap = tInput.closest('.time');
-  var tBubble = document.getElementById('t-bubble');
   var tMin = parseFloat(tInput.min), tMax = parseFloat(tInput.max), tStep = parseFloat(tInput.step) || 0.25;
   var THUMB = 28;
   var rafId = 0;
   function syncThumb() {
     var frac = (parseFloat(tInput.value) - tMin) / (tMax - tMin);
     tInput.style.setProperty('--fill', (frac * 100).toFixed(2) + '%');
-    if (tBubble) {
-      tBubble.textContent = fmtTime(parseFloat(tInput.value));
-      tBubble.style.left = 'calc(' + (THUMB / 2) + 'px + (100% - ' + THUMB + 'px) * ' + frac.toFixed(4) + ')';
-    }
   }
   function scheduleRender() {
     syncThumb();
