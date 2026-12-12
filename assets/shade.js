@@ -370,7 +370,7 @@
     setGrad(LG.sun, pos.az, [{ c: col, a: alpha }, { c: col, a: alpha * 0.3 }, { c: col, a: alpha * 0.08 }], true);
     setGrad(LG.roof, pos.az, [{ c: col, a: alpha * 0.6 }, { c: col, a: alpha * 0.3 }]);
     /* Vệt sáng mảnh vuông góc với hướng nắng, trượt theo giờ trong ngày. */
-    var dayFrac = Math.max(0, Math.min(1, (state.t - 6) / 12));
+    var dayFrac = Math.max(0, Math.min(1, (state.t - 5.25) / 13.5));
     var p = 0.18 + 0.64 * dayFrac, w = 0.05, ga = (lit ? 0.08 + 0.5 * Math.min(1, cs.g / G_REF) : 0) * (1 - nf);
     setGrad(LG.glint, pos.az, [
       { o: 0, c: GL, a: 0 }, { o: Math.max(0, p - w), c: GL, a: 0 }, { o: p, c: GL, a: ga },
@@ -565,7 +565,10 @@
   tInput.addEventListener('blur', function () { if (tWrap) tWrap.classList.remove('dragging'); });
 
   var roofSvg = document.getElementById('roof');
-  /* v3.18: tự chạy chậm (vô vi). Một ngày 06:00 → 18:00 trong khoảng 48 giây, thanh kéo chạy theo.
+  /* v3.18: tự chạy chậm (vô vi). Một ngày 05:15 → 18:45, thanh kéo chạy theo.
+     Khoảng giờ mở rộng để mặt trời lặn thật (dưới -1°) ở cả 4 mùa × 3 vùng:
+     hạ chí Hà Nội mặt trời lặn muộn nhất (~18:38), nên cuối ngày mùa nào cũng chuyển sang trăng;
+     đầu ngày 05:15 cũng còn tối ở mọi mùa, trăng mờ dần khi mặt trời mọc.
      Chạm, kéo, bấm phím trên thanh kéo hoặc đổi vùng / ngày / cách xếp: tạm dừng, tự chạy lại sau 8 giây không chạm.
      Nút “Tạm dừng” giữ dừng cho đến khi bấm “Tự chạy”. prefers-reduced-motion: không tự chạy (vẫn bấm “Tự chạy” được).
      Chỉ chạy khi mục Nắng & bóng đang trên màn hình và thẻ không bị ẩn. Vẽ lại tối đa khoảng 20 lần mỗi giây. */
