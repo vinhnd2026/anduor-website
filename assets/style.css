@@ -1107,3 +1107,76 @@ a{color:var(--blue)}
   .stage-count{font-size:15px;line-height:22px;right:12px;top:12px;padding:8px 12px}
   .concl-close .btn{display:inline-block;margin:12px 0 0}
 }
+
+/* ===== v4.4 PC-first: hero ngày/đêm (thấy cả mặt trời + mặt trăng), ảnh kỹ thuật,
+   sơ đồ mái đúng tỉ lệ, thẻ bài viết (ý tưởng trình bày kiểu Microweber Green/Machine/Services) ===== */
+@media (min-width:900px){
+  .hero-full{min-height:700px;align-items:flex-end;padding-block:120px 64px}
+  .hero-bg-pic img{object-position:center 16%}
+  .hero-shade{background:
+    linear-gradient(180deg,rgba(10,10,10,.34) 0,rgba(10,10,10,0) 150px),
+    linear-gradient(0deg,rgba(10,10,10,.86) 0,rgba(10,10,10,.62) 34%,rgba(10,10,10,0) 62%),
+    linear-gradient(90deg,rgba(10,10,10,.55) 0,rgba(10,10,10,0) 58%)}
+  .hero-full .hero-text{grid-column:span 8}
+}
+.product-photo{display:block;margin-top:24px}
+.product-photo img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border-radius:8px;box-shadow:0 2px 12px rgba(26,26,26,.08)}
+/* Công cụ nắng/bóng: sơ đồ mái là hình chính */
+.stage-grid{display:grid;gap:28px;margin-top:8px}
+@media (min-width:960px){.stage-grid{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}}
+.stage-plan{position:relative;margin:0;background:#FFFFFF;border:1px solid var(--line);border-radius:8px;padding:20px}
+.stage-plan .plot{display:block;width:100%;height:auto}
+.stage-plan .stage-count{top:28px;right:28px}
+.stage-plan figcaption{margin-top:14px;font-size:14px;line-height:22px;color:#6B6B6B}
+.stage-plan .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:13px;color:#6B6B6B}
+.stage-plan .legend span{display:inline-flex;align-items:center;gap:7px}
+.stage-plan .legend svg{width:12px;height:17px}
+.shadow{fill:rgba(10,16,40,.48)}
+.stage-side{display:grid;gap:16px;align-content:start}
+.stage-thumb{margin:0}
+.stage-thumb img{display:block;width:100%;height:auto;border-radius:8px}
+.stage-thumb figcaption{margin-top:8px;font-size:13px;line-height:20px;color:#6B6B6B}
+.heat-toggle{display:flex;gap:10px;align-items:center;background:#FFFFFF;border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-weight:600;cursor:pointer}
+.heat-toggle input{width:20px;height:20px;accent-color:var(--yellow)}
+.heat-legend{display:flex;align-items:center;gap:10px;margin:0;font-size:13px;color:#6B6B6B}
+.heat-bar{flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,#F1B625,#EC6E24,#B41E28,#3C1450)}
+/* Thẻ bài viết: chip chuyên mục + meta, hover lift, thẻ nổi bật đầu danh sách */
+.blog-card,.art-card,.sol-card{transition:transform .18s ease,box-shadow .18s ease}
+.blog-card:hover,.art-card:hover,.sol-card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(26,26,26,.12)}
+.blog-date .blog-meta{background:#FFFFFF;color:#6B6B6B;border:1px solid var(--line)}
+.art-cards{display:grid;gap:24px}
+@media (min-width:800px){
+  .art-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .art-card.featured{grid-column:span 2}
+  .art-card.featured .art-photo img{height:260px}
+}
+.art-card{display:flex;flex-direction:column}
+.art-card .art-meta{margin:14px 20px 0;display:flex;gap:8px;flex-wrap:wrap}
+.art-card .art-meta span{background:var(--yellow);color:#1A1A1A;font:700 12px/18px var(--font);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:4px}
+.art-card .art-meta span+span{background:#1A1A1A;color:#FFFFFF}
+.art-card .art-meta span.meta-plain{background:#FFFFFF;color:#6B6B6B;border:1px solid var(--line)}
+.art-card h3{margin:14px 20px 0}
+.art-card>p{margin:10px 20px 20px}
+/* Trang bài viết: dòng meta chip + bài liên quan dạng thẻ */
+.article-meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.article-meta span{background:var(--yellow);color:#1A1A1A;font:700 12px/18px var(--font);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:4px}
+.article-meta span+span{background:#1A1A1A;color:#FFFFFF}
+.article-meta span.meta-plain{background:#FFFFFF;color:#6B6B6B;border:1px solid var(--line)}
+.article .related ul{display:grid;gap:14px;list-style:none;padding:0;margin:16px 0 0}
+@media (min-width:800px){.article .related ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.article .related li{border:1px solid var(--line);border-radius:8px;padding:18px;background:#FFFFFF;transition:transform .18s ease,box-shadow .18s ease}
+.article .related li:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(26,26,26,.10)}
+.article .related a{color:#1A1A1A;font-weight:700;text-decoration:none}
+.article .related a:hover{color:var(--blue);text-decoration:underline}
+/* v4.4 fix: mặt trời góc trên-trái phải thấy rõ; chip đếm không đè sơ đồ */
+@media (min-width:900px){
+  .hero-shade{background:
+    linear-gradient(180deg,rgba(10,10,10,.20) 0,rgba(10,10,10,0) 130px),
+    radial-gradient(ellipse 72% 68% at 16% 92%,rgba(10,10,10,.84) 0,rgba(10,10,10,.55) 52%,rgba(10,10,10,0) 78%),
+    linear-gradient(0deg,rgba(10,10,10,.72) 0,rgba(10,10,10,0) 46%)}
+}
+.stage-plan .stage-count{position:static;display:inline-block;margin:0 0 14px;background:#1A1A1A}
+.heat-legend[hidden]{display:none}
+.hero-full::after{display:none}
+@media (min-width:900px){.hero-bg-pic img{height:92%;object-position:center top}}
+@media (min-width:900px){.hero-full{min-height:660px;padding-block:104px 44px}}

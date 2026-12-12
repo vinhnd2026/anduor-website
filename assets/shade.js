@@ -239,8 +239,9 @@
     LG.glint = grad('pv-glint', 5);     /* vệt sáng chung cả dàn */
   })();
   var roofLight = svgEl('rect', { x: OX, y: OY, width: ROOF.w * S, height: ROOF.h * S, fill: 'url(#roof-sun)', 'class': 'roof-sun' }, roof);
-  var gShadow = svgEl('g', { 'clip-path': 'url(#roof-clip)' }, roof);
   var gPanels = svgEl('g', {}, roof);
+  /* Bóng vẽ TRÊN tấm pin: phần tấm nằm trong đa giác bóng tối lại đúng phần bị che. */
+  var gShadow = svgEl('g', { 'clip-path': 'url(#roof-clip)' }, roof);
   var gLight = svgEl('g', { 'class': 'pv-light', 'aria-hidden': 'true' }, roof);
   panels.forEach(function (p) {
     var xy = px(p.x0, p.y0), a = { x: xy[0].toFixed(2), y: xy[1].toFixed(2), width: (PW * S).toFixed(2), height: (PH * S).toFixed(2) };
@@ -273,7 +274,7 @@
   })();
 
   /* ---------- Điều khiển ---------- */
-  var state = { city: 'hcm', day: 'dong', layout: 'full', t: 9.5 };
+  var state = { city: 'hcm', day: 'dong', layout: 'full', t: 9.5, heat: false };
   var readEl = document.getElementById('sun-read');
   var tInput = document.getElementById('t');
   var tOut = document.getElementById('t-out');
@@ -358,23 +359,6 @@
   var arcSun = document.getElementById('arc-sun');
   var arcLabel = document.getElementById('arc-label');
   var stageCount = document.getElementById('stage-count');
-  var bandRod = document.getElementById('band-rod');
-  var bandTank = document.getElementById('band-tank');
-  var gradRod = document.getElementById('shade-grad-rod');
-  var gradTank = document.getElementById('shade-grad-tank');
-  // Tỉ lệ ảnh 1200 px ~ 28 m mái chụp từ trên cao (ước tính, chỉ để vẽ vệt bóng).
-  var PX_PER_M = 42;
-  function setBand(el, grad, ax, ay, dx, dy, len, halfW) {
-    var px = -dy, py = dx;
-    var ex = ax + dx * len, ey = ay + dy * len;
-    el.setAttribute('points', [[ax + px * halfW, ay + py * halfW], [ex + px * halfW, ey + py * halfW],
-      [ex - px * halfW, ey - py * halfW], [ax - px * halfW, ay - py * halfW]]
-      .map(function (p) { return p[0].toFixed(0) + ',' + p[1].toFixed(0); }).join(' '));
-    if (grad) {
-      grad.setAttribute('x1', ax); grad.setAttribute('y1', ay);
-      grad.setAttribute('x2', ex.toFixed(0)); grad.setAttribute('y2', ey.toFixed(0));
-    }
-  }
   function renderStage(pos, shaded, idxs) {
     var frac = Math.max(0, Math.min(1, (state.t - 6) / 12));
     var ax = 40 + 520 * frac, ay = 92 - 64 * Math.sin(Math.PI * frac);
@@ -393,17 +377,6 @@
       stageCount.textContent = pos.alt > 0
         ? fmtTime(state.t) + ' · ' + shaded.size + ' trong ' + idxs.length + ' tấm đang bị che'
         : fmtTime(state.t) + ' · Mặt trời dưới đường chân trời';
-    }
-    var show = pos.alt > 0.5 && bandRod && bandTank;
-    if (bandRod) bandRod.style.display = show ? '' : 'none';
-    if (bandTank) bandTank.style.display = show ? '' : 'none';
-    if (show) {
-      var k = Math.min(1 / Math.tan(pos.alt * RAD), 60);
-      var dx = -Math.sin(pos.az * RAD), dy = Math.cos(pos.az * RAD);
-      var n = Math.sqrt(dx * dx + dy * dy) || 1; dx /= n; dy /= n;
-      // Kim thu sét cao 7 m, bồn nước cao 2,6 m — vệt bóng dài theo 1/tan(góc cao).
-      setBand(bandRod, gradRod, 690, 130, dx, dy, Math.min(k * 7 * PX_PER_M, 720), 55);
-      setBand(bandTank, gradTank, 250, 110, dx, dy, Math.min(k * 2.6 * PX_PER_M, 300), 34);
     }
   }
   // --- 3 thẻ kết luận: mọi con số đều tính lại từ mô hình trên cùng mái mẫu ---
@@ -484,6 +457,26 @@
     });
   }
 
+  /* Bản đồ nhiệt: giờ bị che của từng tấm trong khung 7:00–17:00, tính từ cùng mô hình bóng. */
+  var heatCache = {};
+  function heatHours(lat, decl) {
+    var key = state.city + '|' + state.day;
+    if (heatCache[key]) return heatCache[key];
+    var hours = panels.map(function () { return 0; });
+    for (var t = 7.125; t < 17; t += 0.25) {
+      var p = sunPos(lat, decl, t);
+      shadedIn(shadowPolys(p.alt, p.az), allIdx).forEach(function (i) { hours[i] += 0.25; });
+    }
+    heatCache[key] = hours;
+    return hours;
+  }
+  function heatColor(h) {
+    var stops = [[241,182,37],[236,110,36],[180,30,40],[60,20,80]];
+    var f = Math.max(0, Math.min(1, h / 6)) * (stops.length - 1);
+    var i = Math.min(stops.length - 2, Math.floor(f)), u = f - i;
+    var c = stops[i].map(function (v, k) { return Math.round(v + (stops[i+1][k] - v) * u); });
+    return 'rgb(' + c.join(',') + ')';
+  }
   function render() {
     var lat = CITIES[state.city].lat, decl = getDecl();
     var pos = sunPos(lat, decl, state.t);
@@ -503,8 +496,11 @@
         }, gShadow);
       });
     }
+    var heat = state.heat ? heatHours(lat, decl) : null;
     panels.forEach(function (p, i) {
       p.node.setAttribute('class', ex.has(i) ? 'pv removed' : (shaded.has(i) ? 'pv shaded' : 'pv'));
+      if (heat && !ex.has(i)) p.node.style.fill = heatColor(heat[i]);
+      else p.node.style.fill = '';
     });
     renderLight(pos, getDayN(), shaded, ex);
     renderStage(pos, shaded, idxs);
@@ -527,6 +523,13 @@
     inp.addEventListener('change', function () {
       if (inp.checked) { state[inp.name] = inp.value; render(); }
     });
+  });
+  var heatToggle = document.getElementById('heat-toggle');
+  if (heatToggle) heatToggle.addEventListener('change', function () {
+    state.heat = heatToggle.checked;
+    var lg = document.getElementById('heat-legend');
+    if (lg) lg.hidden = !state.heat;
+    render();
   });
   /* v3.15: thanh kéo giờ — cập nhật bóng ngay khi kéo (gộp theo khung hình), bong bóng giờ trên nút kéo,
      kéo bằng ngón tay ở mọi điểm trên rãnh, và trên màn hẹp đặt thanh kéo ngay dưới hình mái nhà. */
