@@ -264,7 +264,7 @@
     LG.glint = grad('pv-glint', 5);     /* vệt sáng chung cả dàn */
   })();
   var roofLight = svgEl('rect', { x: OX, y: OY, width: ROOF.w * S, height: ROOF.h * S, fill: 'url(#roof-sun)', 'class': 'roof-sun' }, roof);
-  var sunGlow = svgEl('circle', { r: 105, fill: 'url(#sun-glow)', 'class': 'sun-glow', opacity: 0 }, roof);
+  var sunGlow = svgEl('circle', { r: 40, fill: 'url(#sun-glow)', 'class': 'sun-glow', opacity: 0 }, roof);
   var gPanels = svgEl('g', {}, roof);
   /* Bóng vẽ TRÊN tấm pin: phần tấm nằm trong đa giác bóng tối lại đúng phần bị che. */
   var gShadow = svgEl('g', { 'clip-path': 'url(#roof-clip)' }, roof);
@@ -293,14 +293,17 @@
     svgEl('circle', { cx: bc[0] - 3.5, cy: bc[1] - 3.5, r: bon.r * S * 0.42, 'class': 'tank-hi' }, roof);
     var bl = svgEl('text', { x: bc[0], y: 30, 'text-anchor': 'middle', 'class': 'obst-label' }, roof);
     biText(bl, { vi: 'Bồn nước', en: 'Water tank' });
-    /* Kim thu sét: nét mảnh + chấm dấu mặt trời/trăng như logo. */
+    /* Kim thu sét: nét mảnh + chấm tròn trung tính ở đầu kim. */
     var kim = OBST[2].circle, kc = px(kim.x, kim.y);
     svgEl('line', { x1: kc[0], y1: kc[1], x2: kc[0] - 7, y2: kc[1] - 16, 'class': 'rod-line' }, roof);
-    svgEl('circle', { cx: kc[0] - 8, cy: kc[1] - 19, r: 4.6, 'class': 'rod-sun' }, roof);
-    svgEl('path', { d: 'M' + (kc[0] - 4.6) + ' ' + (kc[1] - 23.4) + ' A 5.2 5.2 0 1 1 ' + (kc[0] - 4.6) + ' ' + (kc[1] - 14.6) + ' A 4.1 5.2 0 1 0 ' + (kc[0] - 4.6) + ' ' + (kc[1] - 23.4) + ' Z', 'class': 'rod-moon' }, roof);
+    svgEl('circle', { cx: kc[0] - 7, cy: kc[1] - 16, r: 2.6, 'class': 'rod-tip' }, roof);
     var kl = svgEl('text', { x: kc[0] - 16, y: 30, 'text-anchor': 'end', 'class': 'obst-label' }, roof);
     biText(kl, { vi: 'Kim thu sét', en: 'Lightning rod' });
   })();
+  /* Đĩa mặt trời thường (không phải dấu logo), vẽ trên cùng; vị trí cập nhật trong renderLight
+     theo quỹ đạo elip quanh mái, luôn nằm trọn trong viewBox đã mở rộng lề. */
+  var sunDisc = svgEl('circle', { r: 15, 'class': 'sun-disc', opacity: 0 }, roof);
+  var sunCore = svgEl('circle', { r: 9, 'class': 'sun-core', opacity: 0 }, roof);
 
   /* ---------- Điều khiển ---------- */
   var state = { city: 'hcm', day: 'xuan', layout: 'full', t: 9.5 };
@@ -359,10 +362,20 @@
       { o: Math.min(1, p + w), c: GL, a: 0 }, { o: 1, c: GL, a: 0 }]);
     roofLight.setAttribute('opacity', lit ? '1' : '0');
     if (sunGlow) {
+      /* Mặt trời chạy trên quỹ đạo elip ngay ngoài mép mái; viewBox có lề 36 đơn vị
+         nên đĩa (r15) và quầng (r40) luôn nằm trọn trong khung, không bị cắt. */
       var gv = sunVector(pos.az), gcx = OX + ROOF.w * S / 2, gcy = OY + ROOF.h * S / 2;
-      sunGlow.setAttribute('cx', (gcx + gv[0] * ROOF.w * S / 2).toFixed(1));
-      sunGlow.setAttribute('cy', (gcy + gv[1] * ROOF.h * S / 2).toFixed(1));
+      var sx = gcx + gv[0] * 212, sy = gcy + gv[1] * 142;
+      sunGlow.setAttribute('cx', sx.toFixed(1));
+      sunGlow.setAttribute('cy', sy.toFixed(1));
       sunGlow.setAttribute('opacity', lit ? (0.35 + 0.65 * Math.min(1, cs.g / G_REF)).toFixed(2) : '0');
+      sunDisc.setAttribute('cx', sx.toFixed(1));
+      sunDisc.setAttribute('cy', sy.toFixed(1));
+      sunDisc.setAttribute('fill', col);
+      sunDisc.setAttribute('opacity', lit ? '1' : '0');
+      sunCore.setAttribute('cx', sx.toFixed(1));
+      sunCore.setAttribute('cy', sy.toFixed(1));
+      sunCore.setAttribute('opacity', lit ? '0.85' : '0');
     }
     roofNight.setAttribute('opacity', lit ? '0' : '0.38');
     panels.forEach(function (pn, i) {
