@@ -889,6 +889,7 @@ a{color:var(--blue)}
   .hero-shade{background:linear-gradient(180deg,rgba(10,10,10,.62) 0,rgba(10,10,10,.84) 55%,rgba(10,10,10,.88) 100%)}
 }
 .hero-full .display{color:#FFFFFF;font-size:clamp(40px,5.6vw,68px);line-height:1.08}
+.hero-offer{font:500 19px/29px var(--font);color:#FFFFFF;text-shadow:0 1px 10px rgba(10,10,10,.55);border-left:4px solid var(--yellow);padding-left:16px;margin-bottom:22px}
 .hero-full .msg{color:#FFFFFF}
 .hero-full .lead,.hero-full .body{color:rgba(255,255,255,.88)}
 .hero-link{color:#FFFFFF;font-weight:700;text-decoration:none;text-transform:uppercase;font-size:14px;letter-spacing:.05em;align-self:center}
