@@ -1201,9 +1201,17 @@ a{color:var(--blue)}
 .nang-sim{min-width:0}
 .nang-sim-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .season-label{margin:0;font-size:20px;line-height:26px;font-weight:800;color:#1A1A1A}
-.nang-sim .stage-count{position:static;margin:0;padding:7px 14px;font-size:14px;line-height:20px;white-space:nowrap}
+.nang-sim .stage-count{position:static;display:inline-flex;align-items:center;gap:9px;margin:0;padding:8px 16px 8px 13px;border-radius:999px;background:#FFFFFF;border:1.5px solid #D8DEE9;box-shadow:0 4px 14px rgba(36,20,58,.10);color:#1A1A1A;white-space:nowrap;transition:background-color 1.4s ease,border-color 1.4s ease}
+.chip-ic{width:23px;height:23px;flex:none}
+.chip-ic-panel{fill:#24407c}
+.chip-ic-shade{fill:rgba(10,10,26,.55)}
+.chip-ic-grid{stroke:rgba(255,255,255,.65);stroke-width:1;fill:none}
+.chip-time{font-size:15px;line-height:1;font-weight:700;color:#5B5370;font-variant-numeric:tabular-nums}
+.chip-sep{width:1.5px;height:22px;border-radius:2px;background:currentColor;opacity:.18}
+.chip-num{font-size:25px;line-height:1;font-weight:800;color:#E94E1B;font-variant-numeric:tabular-nums}
+.chip-label{font-size:14.5px;line-height:1.25;font-weight:600;color:#333333}
 .nang-sim .nang-sim .stage-plan{padding:16px 18px 12px;border-radius:16px;transition:background-color 1.4s ease}
-.nang-sim .stage-plan .plot{width:auto;height:344px;max-width:100%;margin-inline:auto}
+.nang-sim .stage-plan .plot{width:auto;height:338px;max-width:100%;margin-inline:auto}
 .nang-sim .stage-plan .legend{margin-top:6px;gap:6px 16px;font-size:12.5px;justify-content:center}
 .nang-sim .time--stage{margin-top:10px}
 .nang-sim .time-row{display:flex;justify-content:space-between;align-items:center}
@@ -1236,4 +1244,8 @@ a{color:var(--blue)}
 #nang[data-season="thu"] .season-label{color:#9a4a12}
 #nang[data-season="dong"] .season-label{color:#33506e}
 .season-label{transition:color 1.4s ease}
+#nang[data-season="xuan"] .stage-count{background-color:#e4f0d8;border-color:#a9c98d;color:#3d6b2f}
+#nang[data-season="he"] .stage-count{background-color:#ffe9ad;border-color:#e3b94e;color:#9a6200}
+#nang[data-season="thu"] .stage-count{background-color:#f8ddba;border-color:#dd9a5b;color:#9a4a12}
+#nang[data-season="dong"] .stage-count{background-color:#d7e5f2;border-color:#93b2d1;color:#33506e}
 @media (prefers-reduced-motion:reduce){.nang-frame,.nang-sim .stage-plan,.season-label{transition:none}}

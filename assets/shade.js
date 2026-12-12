@@ -400,8 +400,22 @@
 
   // --- Chỗ duy nhất hiển thị giờ và số tấm bị che ---
   var stageCount = document.getElementById('stage-count');
+  var chipTime = document.getElementById('chip-time');
+  var chipNum = document.getElementById('chip-num');
+  var chipLabel = document.getElementById('chip-label');
   function renderStage(pos, shaded, idxs) {
-    if (stageCount) {
+    if (!stageCount) return;
+    if (chipTime && chipNum && chipLabel) {
+      chipTime.textContent = fmtTime(state.t);
+      if (pos.alt > 0) {
+        chipNum.textContent = String(shaded.size);
+        chipNum.style.display = '';
+        chipLabel.textContent = 'trong ' + idxs.length + ' tấm đang bị che';
+      } else {
+        chipNum.style.display = 'none';
+        chipLabel.textContent = 'Mặt trời dưới đường chân trời';
+      }
+    } else {
       stageCount.textContent = pos.alt > 0
         ? fmtTime(state.t) + ' · ' + shaded.size + ' trong ' + idxs.length + ' tấm đang bị che'
         : fmtTime(state.t) + ' · Mặt trời dưới đường chân trời';
