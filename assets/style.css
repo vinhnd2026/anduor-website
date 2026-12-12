@@ -1249,3 +1249,19 @@ a{color:var(--blue)}
 #nang[data-season="thu"] .stage-count{background-color:#f8ddba;border-color:#dd9a5b;color:#9a4a12}
 #nang[data-season="dong"] .stage-count{background-color:#d7e5f2;border-color:#93b2d1;color:#33506e}
 @media (prefers-reduced-motion:reduce){.nang-frame,.nang-sim .stage-plan,.season-label{transition:none}}
+
+/* v4.10 Nắng/bóng: mặt trời lặn thì trăng lưỡi liềm hiện, trời tối dần theo --night-f (JS đặt theo độ cao mặt trời) */
+#nang{--night-f:0}
+.moon{pointer-events:none}
+.moon-glow{pointer-events:none}
+.moon-crescent{fill:#F5EFD8;stroke:#D9C98F;stroke-width:1}
+.moon-star{fill:#E8ECFA}
+.nang-sim .stage-plan::before{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(18,22,52,calc(var(--night-f)*.62));pointer-events:none}
+.nang-sim .stage-plan .plot,.nang-sim .stage-plan .legend{position:relative;z-index:1}
+.nang-sim .stage-plan .legend{transition:color 1s ease}
+#nang[data-night="1"] .stage-plan .legend{color:#D8DEEE}
+#nang[data-night="1"] .stage-count{background-color:#1B2340;border-color:#3A4470;color:#F5F3F9}
+#nang[data-night="1"] .chip-time{color:#B9C4E4}
+#nang[data-night="1"] .chip-label{color:#F5F3F9;font-size:13px}
+.season-label{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.nang-sim .stage-plan .legend{transition:none}}

@@ -247,6 +247,10 @@
     [['0', '#F4B223', '0.55'], ['0.55', '#E94E1B', '0.22'], ['1', '#E94E1B', '0']].forEach(function (st) {
       svgEl('stop', { offset: st[0], 'stop-color': st[1], 'stop-opacity': st[2] }, glowG);
     });
+    var moonG = svgEl('radialGradient', { id: 'moon-glow' }, defs);
+    [['0', '#F5EFD8', '0.50'], ['0.55', '#C9D4F2', '0.20'], ['1', '#C9D4F2', '0']].forEach(function (st) {
+      svgEl('stop', { offset: st[0], 'stop-color': st[1], 'stop-opacity': st[2] }, moonG);
+    });
     var soft = svgEl('filter', { id: 'soft-shadow', x: '-20%', y: '-20%', width: '140%', height: '140%' }, defs);
     svgEl('feGaussianBlur', { stdDeviation: 1.7 }, soft);
     var lift = svgEl('filter', { id: 'roof-lift', x: '-10%', y: '-10%', width: '120%', height: '130%' }, defs);
@@ -304,6 +308,16 @@
      theo quỹ đạo elip quanh mái, luôn nằm trọn trong viewBox đã mở rộng lề. */
   var sunDisc = svgEl('circle', { r: 15, 'class': 'sun-disc', opacity: 0 }, roof);
   var sunCore = svgEl('circle', { r: 9, 'class': 'sun-core', opacity: 0 }, roof);
+  /* Trăng lưỡi liềm thường (không phải dấu logo): hiện dần khi mặt trời lặn, cùng vùng trời với mặt trời. */
+  var moonG2 = svgEl('g', { 'class': 'moon', opacity: 0, 'aria-hidden': 'true' }, roof);
+  svgEl('circle', { r: 34, fill: 'url(#moon-glow)', 'class': 'moon-glow' }, moonG2);
+  svgEl('path', { d: 'M10 -14 A16 16 0 1 0 10 14 A12.5 12.5 0 1 1 10 -14 Z', 'class': 'moon-crescent' }, moonG2);
+  [[-30, -20, 3.2], [28, -26, 2.6], [34, 12, 2.2]].forEach(function (st) {
+    var x = st[0], y = st[1], r = st[2];
+    svgEl('path', { d: 'M' + x + ' ' + (y - r) + ' L' + (x + r * 0.28) + ' ' + (y - r * 0.28) + ' L' + (x + r) + ' ' + y +
+      ' L' + (x + r * 0.28) + ' ' + (y + r * 0.28) + ' L' + x + ' ' + (y + r) + ' L' + (x - r * 0.28) + ' ' + (y + r * 0.28) +
+      ' L' + (x - r) + ' ' + y + ' L' + (x - r * 0.28) + ' ' + (y - r * 0.28) + ' Z', 'class': 'moon-star' }, moonG2);
+  });
 
   /* ---------- Điều khiển ---------- */
   var state = { city: 'hcm', day: 'xuan', layout: 'full', t: 9.5 };
@@ -347,20 +361,27 @@
     });
   }
   var SUN = { alt: 0, az: 0, g: 0, dni: 0, alpha: 0, color: '' };
+  /* Chuyển ngày -> đêm theo độ cao mặt trời: từ 4° trời bắt đầu chạng vạng, trăng hiện dần;
+     dưới -1° là đêm hẳn. Smoothstep để crossfade mượt theo cả hai chiều (sáng sớm / chiều tối). */
+  function nightFrac(alt) {
+    var f = Math.max(0, Math.min(1, (4 - alt) / 5));
+    return f * f * (3 - 2 * f);
+  }
   function renderLight(pos, n, shaded, ex) {
     var lit = pos.alt > 0.5;
+    var nf = nightFrac(pos.alt);
     var cs = clearSky(lit ? pos.alt : 0, n);
     var col = lightColor(pos.alt);
-    var alpha = lit ? 0.06 + 0.74 * Math.min(1, cs.g / G_REF) : 0;
+    var alpha = (lit ? 0.06 + 0.74 * Math.min(1, cs.g / G_REF) : 0) * (1 - nf * 0.85);
     setGrad(LG.sun, pos.az, [{ c: col, a: alpha }, { c: col, a: alpha * 0.3 }, { c: col, a: alpha * 0.08 }], true);
     setGrad(LG.roof, pos.az, [{ c: col, a: alpha * 0.6 }, { c: col, a: alpha * 0.3 }]);
     /* Vệt sáng mảnh vuông góc với hướng nắng, trượt theo giờ trong ngày. */
     var dayFrac = Math.max(0, Math.min(1, (state.t - 6) / 12));
-    var p = 0.18 + 0.64 * dayFrac, w = 0.05, ga = lit ? 0.08 + 0.5 * Math.min(1, cs.g / G_REF) : 0;
+    var p = 0.18 + 0.64 * dayFrac, w = 0.05, ga = (lit ? 0.08 + 0.5 * Math.min(1, cs.g / G_REF) : 0) * (1 - nf);
     setGrad(LG.glint, pos.az, [
       { o: 0, c: GL, a: 0 }, { o: Math.max(0, p - w), c: GL, a: 0 }, { o: p, c: GL, a: ga },
       { o: Math.min(1, p + w), c: GL, a: 0 }, { o: 1, c: GL, a: 0 }]);
-    roofLight.setAttribute('opacity', lit ? '1' : '0');
+    roofLight.setAttribute('opacity', (1 - nf).toFixed(2));
     if (sunGlow) {
       /* Mặt trời chạy trên quỹ đạo elip ngay ngoài mép mái; viewBox có lề 36 đơn vị
          nên đĩa (r15) và quầng (r40) luôn nằm trọn trong khung, không bị cắt. */
@@ -368,23 +389,31 @@
       var sx = gcx + gv[0] * 212, sy = gcy + gv[1] * 142;
       sunGlow.setAttribute('cx', sx.toFixed(1));
       sunGlow.setAttribute('cy', sy.toFixed(1));
-      sunGlow.setAttribute('opacity', lit ? (0.35 + 0.65 * Math.min(1, cs.g / G_REF)).toFixed(2) : '0');
+      sunGlow.setAttribute('opacity', ((0.35 + 0.65 * Math.min(1, cs.g / G_REF)) * (1 - nf)).toFixed(2));
       sunDisc.setAttribute('cx', sx.toFixed(1));
       sunDisc.setAttribute('cy', sy.toFixed(1));
       sunDisc.setAttribute('fill', col);
-      sunDisc.setAttribute('opacity', lit ? '1' : '0');
+      sunDisc.setAttribute('opacity', (1 - nf).toFixed(2));
       sunCore.setAttribute('cx', sx.toFixed(1));
       sunCore.setAttribute('cy', sy.toFixed(1));
-      sunCore.setAttribute('opacity', lit ? '0.85' : '0');
+      sunCore.setAttribute('opacity', (0.85 * (1 - nf)).toFixed(2));
+      /* Trăng ở cùng vùng trời, hơi nhô lên khi hiện dần; mặt trời mờ đi đồng thời. */
+      moonG2.setAttribute('transform', 'translate(' + sx.toFixed(1) + ' ' + (sy + (1 - nf) * 6).toFixed(1) + ')');
+      moonG2.setAttribute('opacity', nf.toFixed(2));
     }
-    roofNight.setAttribute('opacity', lit ? '0' : '0.38');
+    roofNight.setAttribute('opacity', (0.42 * nf).toFixed(2));
+    var nangEl = document.getElementById('nang');
+    if (nangEl) {
+      nangEl.style.setProperty('--night-f', nf.toFixed(3));
+      nangEl.setAttribute('data-night', nf > 0.5 ? '1' : '0');
+    }
     panels.forEach(function (pn, i) {
-      var on = lit && !shaded.has(i) && !ex.has(i);
+      var on = lit && nf < 0.6 && !shaded.has(i) && !ex.has(i);
       if (pn.litOn !== on) { pn.litOn = on; pn.lit.setAttribute('class', on ? 'pv-lit' : 'pv-lit off'); }
     });
     roof.setAttribute('data-irr', String(Math.round(cs.g)));
     roof.setAttribute('data-alt', pos.alt.toFixed(1));
-    SUN = { alt: pos.alt, az: pos.az, g: cs.g, dni: cs.dni, am: cs.am, alpha: alpha, color: col, lit: lit,
+    SUN = { alt: pos.alt, az: pos.az, g: cs.g, dni: cs.dni, am: cs.am, alpha: alpha, color: col, lit: lit, night: nf,
             litPanels: panels.filter(function (pn) { return pn.litOn; }).length };
     window.__ANDUOR_SUN = SUN;
     if (readEl) {
@@ -407,18 +436,20 @@
     if (!stageCount) return;
     if (chipTime && chipNum && chipLabel) {
       chipTime.textContent = fmtTime(state.t);
-      if (pos.alt > 0) {
+      if (pos.alt > 0.5) {
         chipNum.textContent = String(shaded.size);
         chipNum.style.display = '';
         chipLabel.textContent = 'trong ' + idxs.length + ' tấm đang bị che';
       } else {
         chipNum.style.display = 'none';
-        chipLabel.textContent = 'Mặt trời dưới đường chân trời';
+        chipLabel.textContent = state.t >= 12
+          ? 'Mặt trời đã lặn — pin lưu trữ cấp điện'
+          : 'Mặt trời chưa lên — pin lưu trữ cấp điện';
       }
     } else {
-      stageCount.textContent = pos.alt > 0
+      stageCount.textContent = pos.alt > 0.5
         ? fmtTime(state.t) + ' · ' + shaded.size + ' trong ' + idxs.length + ' tấm đang bị che'
-        : fmtTime(state.t) + ' · Mặt trời dưới đường chân trời';
+        : fmtTime(state.t) + (state.t >= 12 ? ' · Mặt trời đã lặn — pin lưu trữ cấp điện' : ' · Mặt trời chưa lên — pin lưu trữ cấp điện');
     }
   }
   // --- Một dòng kết luận bằng lời thường, số lấy từ mô hình ---
@@ -431,7 +462,9 @@
     if (!el) return;
     var txt;
     if (pos.alt <= 0.5) {
-      txt = 'Mặt trời chưa lên — bóng sẽ chạy qua mái khi nắng lên.';
+      txt = state.t >= 12
+        ? 'Mặt trời đã lặn — ban đêm pin lưu trữ giữ điện cho nhà.'
+        : 'Mặt trời chưa lên — bóng sẽ chạy qua mái khi nắng lên.';
     } else if (state.layout === 'avoid') {
       txt = 'Cách xếp này bỏ những chỗ hay bị che vào giờ nắng chính 9–15 giờ, nên ít tấm hơn nhưng tấm còn lại được nắng tốt hơn.';
     } else {
@@ -546,7 +579,7 @@
   var nangSec = document.getElementById('nang') || roofSvg;
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var AUTO = { on: !reduceMotion, manualOff: reduceMotion, idle: 0, raf: 0, last: 0, lastDraw: 0, hold: 0, seen: false,
-               HOURS_PER_MS: 12 / 14000, IDLE_MS: 8000, HOLD_MS: 900, FRAME_MS: 50 };
+               HOURS_PER_MS: 12 / 14000, IDLE_MS: 8000, HOLD_MS: 1600, FRAME_MS: 50 };
   function autoRunning() { return AUTO.on && !AUTO.idle; }
   function setPlayUi() {
     if (!playBtn) return;
