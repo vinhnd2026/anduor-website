@@ -28,7 +28,7 @@
 <link rel="preload" href="assets/fonts/BeVietnamPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/brand/hero-ngay-dem-mat-troi-mat-trang.webp" type="image/webp" fetchpriority="high">
 
-<link rel="stylesheet" href="assets/style.css?v=4.4">
+<link rel="stylesheet" href="assets/style.css?v=4.5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ANDUOR","legalName":"CÔNG TY TNHH NĂNG LƯỢNG ANDUOR","alternateName":["ANDUOR ENERGY COMPANY LIMITED","ANDUOR ENERGY CO., LTD"],"taxID":"0319800794","vatID":"0319800794","foundingDate":"2026-11-18","address":{"@type":"PostalAddress","streetAddress":"45 Thạch Thị Thanh, Phường Tân Định","addressLocality":"Thành phố Hồ Chí Minh","addressCountry":"VN"},"logo":"https://anduor.com/assets/brand/anduor-app-icon.png","url":"https://anduor.com","email":"ANDUOR.Energy@gmail.com","telephone":"+84976350466","slogan":"Two lights. One energy.","knowsAbout":["Solar energy","Battery energy storage systems"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "ANDUOR", "url": "https://anduor.com/", "inLanguage": "vi", "description": "Điện mặt trời và lưu trữ năng lượng bằng pin (BESS) cho hộ gia đình và công trình thương mại – công nghiệp."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Giá bao nhiêu, bao lâu hoàn vốn?", "acceptedAnswer": {"@type": "Answer", "text": "Giá được báo cho từng công trình sau khảo sát. Thời gian hoàn vốn phụ thuộc vào giá điện đang trả và lượng điện tự dùng. Con số của từng công trình tính từ hóa đơn thật, kèm bảng tính để tự kiểm."}}, {"@type": "Question", "name": "Có bán điện dư cho EVN được không? Thủ tục ra sao?", "acceptedAnswer": {"@type": "Answer", "text": "Thủ tục tùy cấp điện áp đấu nối và việc có bán điện dư hay không, theo Nghị định 58/2025/NĐ-CP sửa đổi bởi Nghị định 243/2026/NĐ-CP. Hệ đấu nối hạ áp gửi Thông báo Mẫu số 01 tới UBND cấp xã; hệ trung áp trở lên không bán điện dư gửi Mẫu số 02 tới UBND cấp tỉnh và lắp chống phát ngược; hệ trung áp trở lên có bán điện dư cần Giấy chứng nhận đăng ký phát triển trước khi lắp. Sản lượng bán không vượt quá 50% sản lượng tính theo cường độ bức xạ."}}, {"@type": "Question", "name": "Mất điện lưới thì hệ có chạy không?", "acceptedAnswer": {"@type": "Answer", "text": "Hệ hòa lưới thuần ngắt khi mất lưới để bảo vệ thợ điện. Hệ hybrid có pin lưu trữ cấp điện cho những tải đã đấu vào ngõ dự phòng. Hệ độc lập (off-grid) được thiết kế để chạy khi không có lưới."}}, {"@type": "Question", "name": "Có bắt buộc mua pin lưu trữ không?", "acceptedAnswer": {"@type": "Answer", "text": "Không. Với cửa hàng, nhà xưởng và tòa nhà chủ yếu dùng điện ban ngày, có thể đề xuất hệ hòa lưới không phát lên lưới, công suất vừa với tải ban ngày. Pin được tính riêng khi cần điện dự phòng lúc mất lưới, hoặc khi muốn dịch điện sang giờ cao điểm 17:30–22:30, thứ Hai đến thứ Bảy."}}, {"@type": "Question", "name": "Dùng thiết bị hãng nào?", "acceptedAnswer": {"@type": "Answer", "text": "ANDUOR không gắn với hãng thiết bị nào. Thiết bị được cấu hình theo từng công trình. Mỗi báo giá ghi thiết bị được chọn cùng lý do chọn."}}, {"@type": "Question", "name": "Mái tôn có bị dột hay quá tải không? Nhà thuê có lắp được không?", "acceptedAnswer": {"@type": "Answer", "text": "Kết cấu, tình trạng tôn và xà gồ được kiểm khi khảo sát. Khung giá đỡ ưu tiên liên kết bulông và kẹp, vật liệu tương thích để tránh ăn mòn. Nhà thuê lắp được nếu chủ nhà đồng ý bằng văn bản và thời hạn thuê kéo dài quá thời gian hoàn vốn."}}]}</script>
@@ -103,96 +103,74 @@
 
 <section id="nang" class="band-grey">
 <div class="wrap">
-<p class="eyebrow">— Nắng &amp; bóng</p>
-<h2 class="headline" id="nang-title">Nắng đi đường nào trên mái</h2>
-<p class="lead w720 mt24">Vị trí địa lý, mùa trong năm và hạ tầng trên mái — bồn nước, kim thu sét, tum thang — quyết định tấm nào được nắng, tấm nào bị che. Kéo thanh trượt để xem bóng di chuyển trong ngày.</p>
-<div class="instrument mt40">
-<div class="controls">
-<fieldset>
-<legend>Vùng</legend>
+<div class="nang-head">
+<div><p class="eyebrow">— Nắng &amp; bóng</p>
+<h2 class="headline" id="nang-title">Nắng đi đường nào trên mái</h2></div>
+<p class="nang-intro">Bồn nước, kim thu sét và tum thang đổ bóng lên tấm pin. Xem bóng chạy qua mái theo giờ, từ xuân sang đông.</p>
+</div>
+<div class="nang-frame">
+<div class="nang-controls">
+<fieldset class="nang-group"><legend>Vùng</legend>
 <div class="seg seg-region">
 <label><input type="radio" name="city" value="hn"><span><span class="rg">Bắc</span><span class="rg-city">Hà Nội</span></span></label>
 <label><input type="radio" name="city" value="dn"><span><span class="rg">Trung</span><span class="rg-city">Đà Nẵng</span></span></label>
 <label><input type="radio" name="city" value="hcm" checked><span><span class="rg">Nam</span><span class="rg-city">TP.HCM</span></span></label>
-</div>
-</fieldset>
-<fieldset>
-<legend>Mùa</legend>
-<div class="seg">
-<label><input type="radio" name="day" value="he"><span>Hạ chí · 21/6</span></label>
-<label><input type="radio" name="day" value="xuan"><span>Xuân phân · 20/3</span></label>
-<label><input type="radio" name="day" value="dong" checked><span>Đông chí · 21/12</span></label>
-</div>
-</fieldset>
-<fieldset>
-<legend>Cách xếp tấm pin</legend>
+</div></fieldset>
+<fieldset class="nang-group"><legend>Cách xếp</legend>
 <div class="seg">
 <label><input type="radio" name="layout" value="full" checked><span>Xếp kín mái</span></label>
 <label><input type="radio" name="layout" value="avoid"><span>Xếp tránh bóng</span></label>
+</div></fieldset>
+<fieldset class="nang-group nang-seasons"><legend>Mùa</legend>
+<div class="seg seg-season">
+<label><input type="radio" name="day" value="xuan" checked><span>Xuân</span></label>
+<label><input type="radio" name="day" value="he"><span>Hạ</span></label>
+<label><input type="radio" name="day" value="thu"><span>Thu</span></label>
+<label><input type="radio" name="day" value="dong"><span>Đông</span></label>
+</div></fieldset>
 </div>
-</fieldset>
+<div class="nang-grid">
+<figure class="nang-photo">
+<img src="assets/brand/anh-that-bong-che.webp" width="1200" height="600" loading="lazy" alt="Ảnh chụp từ trên cao mái nhà thật: bồn nước inox và kim thu sét đổ bóng dài chéo qua các tấm pin mặt trời thật">
+<figcaption>Mái thật: bồn nước và kim thu sét đổ bóng lên tấm pin</figcaption>
+</figure>
+<div class="nang-sim">
+<div class="nang-sim-top">
+<p class="season-label" id="season-label">Mùa xuân · Xuân phân 20/3</p>
+<p class="stage-count" id="stage-count">09:30 · 0 trong 0 tấm đang bị che</p>
 </div>
-<div class="sun-stage">
-<svg class="sun-arc" id="sun-arc" viewBox="0 0 600 112" role="img" aria-label="Đường đi của mặt trời trong ngày đã chọn">
+<svg class="sun-arc" id="sun-arc" viewBox="0 0 600 112" role="img" aria-label="Đường đi của mặt trời trong ngày">
 <path class="arc-track" d="M40 92 A 260 64 0 0 1 560 92" fill="none"/>
 <text x="40" y="110" text-anchor="middle" class="arc-tick">06:00</text>
-<text x="170" y="110" text-anchor="middle" class="arc-tick">09:00</text>
 <text x="300" y="110" text-anchor="middle" class="arc-tick">12:00</text>
-<text x="430" y="110" text-anchor="middle" class="arc-tick">15:00</text>
 <text x="560" y="110" text-anchor="middle" class="arc-tick">18:00</text>
 <circle id="arc-sun" r="11" class="arc-sun" cx="300" cy="28"/>
 <text id="arc-label" x="300" y="16" text-anchor="middle" class="arc-label">09:30</text>
 </svg>
-<div class="stage-grid">
 <figure class="stage-plan">
 <svg class="plot" id="roof" viewBox="0 0 440 312" role="img" aria-labelledby="roof-cap"></svg>
-<p class="stage-count" id="stage-count">09:30 · 0 trong 0 tấm đang bị che</p>
 <div class="legend" aria-hidden="true">
-<span><svg viewBox="0 0 14 20"><rect width="14" height="20" style="fill:var(--panel)"/></svg>Tấm pin</span>
-<span><svg viewBox="0 0 14 20"><rect x="0.75" y="0.75" width="12.5" height="18.5" fill="url(#hatch)" style="stroke:var(--sun);stroke-width:1.5"/></svg>Tấm đang bị che</span>
-<span><svg viewBox="0 0 14 20"><rect x="0.5" y="0.5" width="13" height="19" style="fill:none;stroke:var(--removed);stroke-dasharray:3 3"/></svg>Vị trí bỏ khi xếp tránh bóng</span>
+<span><svg viewBox="0 0 14 20"><rect width="14" height="20" style="fill:var(--panel)"/></svg>Tấm được nắng</span>
+<span><svg viewBox="0 0 14 20"><rect x="0.75" y="0.75" width="12.5" height="18.5" fill="url(#hatch)" style="stroke:var(--sun);stroke-width:1.5"/></svg>Tấm bị che</span>
 <span><svg viewBox="0 0 14 20"><rect width="14" height="20" style="fill:var(--roof)"/><rect width="14" height="20" style="fill:var(--shade)"/></svg>Bóng đổ</span>
+<span><svg viewBox="0 0 14 20"><rect x="0.5" y="0.5" width="13" height="19" style="fill:none;stroke:var(--removed);stroke-dasharray:3 3"/></svg>Chỗ bỏ đi</span>
 </div>
-<figcaption id="roof-cap">Sơ đồ mái mẫu 24 × 15 m vẽ đúng tỉ lệ, nhìn từ trên xuống, phía Bắc ở trên. Bóng của tum thang (cao 3 m), bồn nước (2,6 m) và kim thu sét (7 m) chiếu theo hướng và độ dài thật từ vị trí mặt trời. Tấm 580 Wp, khổ 2.278 × 1.134 mm.</figcaption>
+<figcaption id="roof-cap">Sơ đồ mái mẫu 24 × 15 m, phía Bắc ở trên · bóng tính từ tum thang, bồn nước và kim thu sét.</figcaption>
 </figure>
-<aside class="stage-side">
-<figure class="stage-thumb"><img src="assets/brand/anh-that-bong-che.webp" width="1200" height="600" loading="lazy" alt="Ảnh chụp từ trên cao mái nhà thật: bồn nước inox và kim thu sét đổ bóng dài chéo qua các tấm pin mặt trời thật"><figcaption>Mái thật trông như thế này — sơ đồ bên trái là bản vẽ đúng tỉ lệ của mái mẫu để tính bóng.</figcaption></figure>
-<label class="heat-toggle"><input type="checkbox" id="heat-toggle"> Xem bản đồ nhiệt bóng cả ngày (7:00–17:00)</label>
-<p class="heat-legend" id="heat-legend" hidden><span>Ít bị che</span><span class="heat-bar" aria-hidden="true"></span><span>Bị che nhiều giờ</span></p>
-<p class="note">Kéo giờ hoặc bấm “Chạy cả ngày”: bóng trên sơ đồ di chuyển đúng hướng ngược mặt trời, dài ngắn theo độ cao mặt trời. Phần tấm nằm trong bóng tối lại đúng phần bị che.</p>
-</aside>
-</div>
-<p class="note">Số tấm và giờ·tấm tính trên mái mẫu trong mô hình trời quang, ước tính. Thiết kế thật dựa trên khảo sát mái của từng công trình.</p>
-</div>
 <div class="time time--stage">
-<div class="time-row"><label class="ctl-label" for="t">Giờ mặt trời</label><div class="t-right"><output id="t-out" for="t">09:30</output><button type="button" class="t-play" id="t-play" data-state="off" aria-controls="t" hidden><svg class="ic-pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2" y="1.5" width="2.8" height="9" rx="1"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="1"/></svg><svg class="ic-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.6v8.8L10.4 6z"/></svg><span data-when="on">⏸ Tạm dừng</span><span data-when="off">▶ Chạy cả ngày</span></button></div></div>
+<div class="time-row"><label class="ctl-label" for="t">Giờ trong ngày</label><output id="t-out" for="t">09:30</output><button type="button" class="t-play nang-play" id="t-play" data-state="off" aria-controls="t" hidden><svg class="ic-pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="2" y="1.5" width="2.8" height="9" rx="1"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="1"/></svg><svg class="ic-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.6v8.8L10.4 6z"/></svg><span data-when="on">Tạm dừng</span><span data-when="off">Tự chạy 4 mùa</span></button></div>
 <div class="t-track"><span class="t-bubble" id="t-bubble" aria-hidden="true">09:30</span>
 <input type="range" id="t" min="6" max="18" step="0.25" value="9.5">
 </div>
-<div class="t-ticks" aria-hidden="true"><span style="left:calc(14px + (100% - 28px) * 0)">06:00</span><span style="left:calc(14px + (100% - 28px) * 0.25)">09:00</span><span style="left:calc(14px + (100% - 28px) * 0.5)">12:00</span><span style="left:calc(14px + (100% - 28px) * 0.75)">15:00</span><span style="left:calc(14px + (100% - 28px) * 1)">18:00</span></div>
-<p class="sun-read" id="sun-read"></p>
 </div>
-<p class="status" id="sun-status" aria-live="polite"></p>
-<div class="concl-cards">
-<article class="concl-card"><h3>Địa lý</h3><p id="concl-geo">Đang tính…</p></article>
-<article class="concl-card"><h3>Mùa</h3><p id="concl-season">Đang tính…</p></article>
-<article class="concl-card"><h3>Hạ tầng mái</h3><p id="concl-roof">Đang tính…</p></article>
+<p class="status visually-hidden" id="sun-status" aria-live="polite"></p>
 </div>
-<p class="concl-close"><span id="concl-close">Đang tính…</span> <a class="btn btn-p" href="#contact">Gửi hóa đơn để được tính</a></p>
-<div class="tbl-wrap">
-<table class="tbl">
-<caption id="tbl-cap">Cùng mái nhà, hai cách xếp</caption>
-<thead>
-<tr><th scope="col">Cách xếp</th><th scope="col">Số tấm</th><th scope="col">Công suất dàn pin</th><th scope="col">Bị che 9:00 đến 15:00</th><th scope="col">Bị che 7:00 đến 17:00</th></tr>
-</thead>
-<tbody id="tbl-body"></tbody>
-</table>
 </div>
-<p class="note">Bị che tính bằng giờ·tấm: số tấm bị che nhân với số giờ bị che trong khung giờ đó, theo ngày đã chọn.</p>
-<details class="more mt16"><summary>Cách đọc hình minh họa</summary>
-<p class="explain">Xếp tránh bóng bỏ những vị trí bị che trong khung 9:00 đến 15:00, thường xét vào ngày đông chí, khi bóng dài trong năm. Ít tấm hơn, nhưng các tấm còn lại nhận trọn nắng giờ chính: một tấm bị che có thể làm giảm sản lượng của cả chuỗi, tùy cách bố trí diode bypass và inverter.</p>
-<p class="note">Quanh tháng 6 (dài hay ngắn tùy vĩ độ), buổi trưa mặt trời đi qua phía Bắc đỉnh đầu, nên có lúc bóng rơi về phía Nam. Hình minh họa dùng giờ mặt trời và công thức thiên văn gần đúng; thiết kế thật dựa trên khảo sát tại chỗ. Chênh lệch giữa các hướng cần tính cho từng mái. Công cụ này giúp quý khách đặt câu hỏi, không thay cho thiết kế kỹ thuật hay ý kiến pháp lý.</p>
-</details>
+<div class="nang-bottom">
+<div><p class="nang-takeaway" id="nang-takeaway">Đang tính…</p>
+<p class="nang-survey">Mỗi mái một khác — khảo sát thật mới tính đúng cho nhà anh/chị.</p></div>
+<a class="btn btn-p" href="#contact">Gửi hóa đơn để được tính</a>
+</div>
 </div>
 </div>
 </section>
@@ -568,7 +546,7 @@
 <script src="assets/api.js?v=4.0"></script>
 <script src="assets/site.js?v=4.0"></script>
 <script src="assets/mobile-nav.js?v=4.0"></script>
-<script src="assets/shade.js?v=4.2"></script>
+<script src="assets/shade.js?v=4.3"></script>
 
 </body>
 </html>

@@ -29,15 +29,23 @@
     dn: { name: {vi:'Đà Nẵng', en:'Da Nang'}, region: {vi:'Trung', en:'Central'}, lat: 16.05, lon: 108.20 },
     hcm: { name: {vi:'TP.HCM', en:'Ho Chi Minh City'}, region: {vi:'Nam', en:'South'}, lat: 10.78, lon: 106.70 }
   };
-  var DAYS = { he: 23.44, xuan: 0, dong: -23.44 };
+  var DAYS = { he: 23.44, xuan: 0, thu: 0, dong: -23.44 };
   /* Ngày trong năm tương ứng (dùng cho hệ số khoảng cách Trái Đất – Mặt Trời trong mô hình bức xạ). */
-  var DAY_N = { he: 172, xuan: 80, dong: 355 };
+  var DAY_N = { he: 172, xuan: 80, thu: 266, dong: 355 };
   var DAY_NAMES = {
     today: {vi:'hôm nay', en:'today'},
     he: {vi:'hạ chí', en:'June solstice'},
     xuan: {vi:'xuân phân', en:'March equinox'},
+    thu: {vi:'thu phân', en:'September equinox'},
     dong: {vi:'đông chí', en:'December solstice'}
   };
+  var SEASONS = [
+    { key: 'xuan', label: 'Mùa xuân · Xuân phân 20/3' },
+    { key: 'he', label: 'Mùa hè · Hạ chí 21/6' },
+    { key: 'thu', label: 'Mùa thu · Thu phân 23/9' },
+    { key: 'dong', label: 'Mùa đông · Đông chí 21/12' }
+  ];
+  function seasonLabel(key) { for (var i = 0; i < SEASONS.length; i++) if (SEASONS[i].key === key) return SEASONS[i].label; return ''; }
   function lang(){ var l = document.documentElement.dataset.lang; return l === 'en' ? 'en' : 'vi'; }
   function cityName(key){ return CITIES[key].name[lang()]; }
   function vnNow() { return new Date(Date.now() + 7 * 3600 * 1000); }
@@ -274,13 +282,11 @@
   })();
 
   /* ---------- Điều khiển ---------- */
-  var state = { city: 'hcm', day: 'dong', layout: 'full', t: 9.5, heat: false };
+  var state = { city: 'hcm', day: 'xuan', layout: 'full', t: 9.5 };
   var readEl = document.getElementById('sun-read');
   var tInput = document.getElementById('t');
   var tOut = document.getElementById('t-out');
   var statusEl = document.getElementById('sun-status');
-  var tblBody = document.getElementById('tbl-body');
-  var tblCap = document.getElementById('tbl-cap');
 
   (function initDefaults() {
     var d = vnNow();
@@ -292,9 +298,7 @@
       todayLab.dataset.en = 'Today, ' + dd;
       todayLab.textContent = todayLab.dataset[lang()] || todayLab.dataset.vi;
     }
-    /* Giờ đồng hồ UTC+7 đổi sang giờ mặt trời của vùng mặc định (kinh độ + phương trình thời gian). */
-    var h = solarFromClock(d.getUTCHours() + d.getUTCMinutes() / 60, CITIES[state.city].lon, dayOfYearVN());
-    state.t = (h >= 6.5 && h <= 17.5) ? Math.round(h * 4) / 4 : 9.5;
+    state.t = 9.5;
     tInput.value = String(state.t);
   })();
 
@@ -369,7 +373,7 @@
       } else arcSun.style.display = 'none';
     }
     if (arcLabel) {
-      arcLabel.textContent = fmtTime(state.t) + (pos.alt > 0 ? ' · cao ' + Math.round(pos.alt) + '°' : ' · dưới chân trời');
+      arcLabel.textContent = fmtTime(state.t);
       arcLabel.setAttribute('x', Math.max(64, Math.min(536, ax)).toFixed(0));
       arcLabel.setAttribute('y', Math.max(16, ay - 20).toFixed(0));
     }
@@ -379,104 +383,24 @@
         : fmtTime(state.t) + ' · Mặt trời dưới đường chân trời';
     }
   }
-  // --- 3 thẻ kết luận: mọi con số đều tính lại từ mô hình trên cùng mái mẫu ---
-  var conclCache = '';
-  function renderConcl(lat, decl, shaded, idxs) {
-    var geoEl = document.getElementById('concl-geo');
-    if (!geoEl) return;
-    var key = state.city + '|' + state.day;
-    var ex = excludedFor(state.city);
-    var avoidIdx = allIdx.filter(function (i) { return !ex.has(i); });
-    if (key !== conclCache) {
-      conclCache = key;
-      var dayVi = DAY_NAMES[state.day].vi;
-      var geoVals = ['hn', 'dn', 'hcm'].map(function (ck) { return shadedHours(CITIES[ck].lat, decl, allIdx, 9, 15); });
-      var geoParts = ['hn', 'dn', 'hcm'].map(function (ck, i) {
-        var v = vnNum(geoVals[i], 1);
-        var lab = CITIES[ck].name.vi;
-        return ck === state.city ? '<strong>' + lab + ' ' + v + '</strong>' : lab + ' ' + v;
-      });
-      // Kết luận theo đúng con số vừa tính: có ngày ba vùng cho cùng một con số.
-      var geoSame = geoVals.every(function (v) { return vnNum(v, 1) === vnNum(geoVals[0], 1); });
-      geoEl.innerHTML = 'Cùng ngày ' + dayVi + ', xếp kín mái, khung 09:00–15:00: ' + geoParts.join(' · ') + ' giờ·tấm bị che. ' +
-        (geoSame ? 'Cùng một mái, cùng một ngày, ba vùng cho cùng một con số — ngày này, vĩ độ hầu như không đổi số tấm bị che.'
-                 : 'Cùng một mái, ba vùng cho ba con số khác nhau — vị trí địa lý đổi cả hướng lẫn độ dài bóng.');
-      var seasonNames = { he: 'Hạ chí', xuan: 'Xuân phân', dong: 'Đông chí' };
-      var seasonVals = ['he', 'xuan', 'dong'].map(function (dk) { return { k: dk, v: shadedHours(lat, DAYS[dk], allIdx, 9, 15) }; });
-      var seasonParts = seasonVals.map(function (sv) {
-        var v = vnNum(sv.v, 1);
-        return sv.k === state.day ? '<strong>' + seasonNames[sv.k] + ' ' + v + '</strong>' : seasonNames[sv.k] + ' ' + v;
-      });
-      // Bóng dài nhất vào đông chí nhưng số tấm bị che lại phụ thuộc hướng bóng:
-      // hạ chí mặt trời qua phía Bắc đỉnh đầu nên bóng đổ về phía Nam, qua dàn pin.
-      var sMax = seasonVals[0], sMin = seasonVals[0];
-      seasonVals.forEach(function (sv) { if (sv.v > sMax.v) sMax = sv; if (sv.v < sMin.v) sMin = sv; });
-      var seasonTail = (sMax.k === 'he' && sMin.k === 'dong')
-        ? ' Bóng dài nhất vào đông chí, ngắn nhất vào hạ chí — nhưng số tấm bị che lại ngược lại: hạ chí che nhiều nhất, đông chí che ít nhất, vì hướng bóng mới quyết định tấm nào bị che.'
-        : ' ' + seasonNames[sMax.k] + ' che nhiều nhất, ' + seasonNames[sMin.k] + ' che ít nhất — bóng dài hay ngắn chưa đủ, hướng bóng mới quyết định tấm nào bị che.';
-      document.getElementById('concl-season').innerHTML = 'Tại ' + cityName(state.city) + ', xếp kín mái, khung 09:00–15:00: ' + seasonParts.join(' · ') + ' giờ·tấm.' + seasonTail;
-      var gain = shadedHours(lat, decl, allIdx, 9, 15) - shadedHours(lat, decl, avoidIdx, 9, 15);
-      document.getElementById('concl-close').innerHTML = 'Cùng một mái, xếp tránh bóng trong khung 09:00–15:00 giảm <strong>' + vnNum(gain, 1) + ' giờ·tấm bị che</strong> mỗi ngày ' + dayVi + ' so với xếp kín mái. Con số này chỉ tính đúng khi khảo sát mái thật của anh/chị.';
+  // --- Một dòng kết luận bằng lời thường, số lấy từ mô hình ---
+  function renderTakeaway(pos, shaded, idxs, exFull) {
+    var el = document.getElementById('nang-takeaway');
+    var lab = document.getElementById('season-label');
+    if (lab) lab.textContent = seasonLabel(state.day);
+    if (!el) return;
+    var txt;
+    if (pos.alt <= 0.5) {
+      txt = 'Mặt trời chưa lên — bóng sẽ chạy qua mái khi nắng lên.';
+    } else if (state.layout === 'avoid') {
+      txt = 'Lúc ' + fmtTime(state.t) + ', ' + shaded.size + ' trong ' + idxs.length + ' tấm bị bóng che. Cách xếp này bỏ ' + exFull.size + ' chỗ hay bị che vào giờ nắng chính 9–15 giờ, nên ít tấm hơn nhưng tấm còn lại được nắng tốt hơn.';
+    } else {
+      txt = 'Lúc ' + fmtTime(state.t) + ', ' + shaded.size + ' trong ' + idxs.length + ' tấm đang bị bóng che. Bấm “Xếp tránh bóng” để bỏ ' + exFull.size + ' chỗ hay bị che vào giờ nắng chính 9–15 giờ.';
     }
-    var roofEl = document.getElementById('concl-roof');
-    if (roofEl) {
-      roofEl.innerHTML = 'Bồn nước, kim thu sét và tum thang làm mất <strong>' + ex.size + ' vị trí</strong> trên mái mẫu — xếp tránh bóng chỉ còn <strong>' + avoidIdx.length + ' trong tổng số ' + allIdx.length + ' tấm</strong>. Lúc ' + fmtTime(state.t) + ', <strong>' + shaded.size + ' trong ' + idxs.length + ' tấm</strong> đang bị che.';
-    }
+    if (state.day === 'xuan' || state.day === 'thu') txt += ' Xuân và thu, đường đi của nắng gần giống nhau.';
+    el.textContent = txt;
   }
 
-  var tableKey = '';
-  function renderTable(lat, decl) {
-    var key = state.city + '|' + state.day;
-    if (key === tableKey) return;
-    tableKey = key;
-    var ex = excludedFor(state.city);
-    var avoidIdx = allIdx.filter(function (i) { return !ex.has(i); });
-    var rows = [[pick({ vi: 'Xếp kín mái', en: 'Fill the roof' }), allIdx],
-                [pick({ vi: 'Xếp tránh bóng', en: 'Layout that avoids shade' }), avoidIdx]];
-    var PH = pick({ vi: ' giờ·tấm', en: ' panel·hours' });
-    tblBody.replaceChildren();
-    rows.forEach(function (row) {
-      var tr = document.createElement('tr');
-      var th = document.createElement('th');
-      th.scope = 'row';
-      th.textContent = row[0];
-      tr.appendChild(th);
-      var n = row[1].length;
-      [String(n), vnNum(n * KWP, 1) + ' kWp',
-       vnNum(shadedHours(lat, decl, row[1], 9, 15), 1) + PH,
-       vnNum(shadedHours(lat, decl, row[1], 7, 17), 1) + PH].forEach(function (v) {
-        var td = document.createElement('td');
-        td.textContent = v;
-        tr.appendChild(td);
-      });
-      tblBody.appendChild(tr);
-    });
-    tblCap.textContent = pick({
-      vi: 'Cùng mái nhà ở ' + cityName(state.city) + ', ngày ' + DAY_NAMES[state.day].vi + ': hai cách xếp',
-      en: 'The same roof in ' + cityName(state.city) + ', ' + DAY_NAMES[state.day].en + ': two layouts'
-    });
-  }
-
-  /* Bản đồ nhiệt: giờ bị che của từng tấm trong khung 7:00–17:00, tính từ cùng mô hình bóng. */
-  var heatCache = {};
-  function heatHours(lat, decl) {
-    var key = state.city + '|' + state.day;
-    if (heatCache[key]) return heatCache[key];
-    var hours = panels.map(function () { return 0; });
-    for (var t = 7.125; t < 17; t += 0.25) {
-      var p = sunPos(lat, decl, t);
-      shadedIn(shadowPolys(p.alt, p.az), allIdx).forEach(function (i) { hours[i] += 0.25; });
-    }
-    heatCache[key] = hours;
-    return hours;
-  }
-  function heatColor(h) {
-    var stops = [[241,182,37],[236,110,36],[180,30,40],[60,20,80]];
-    var f = Math.max(0, Math.min(1, h / 6)) * (stops.length - 1);
-    var i = Math.min(stops.length - 2, Math.floor(f)), u = f - i;
-    var c = stops[i].map(function (v, k) { return Math.round(v + (stops[i+1][k] - v) * u); });
-    return 'rgb(' + c.join(',') + ')';
-  }
   function render() {
     var lat = CITIES[state.city].lat, decl = getDecl();
     var pos = sunPos(lat, decl, state.t);
@@ -496,11 +420,9 @@
         }, gShadow);
       });
     }
-    var heat = state.heat ? heatHours(lat, decl) : null;
     panels.forEach(function (p, i) {
       p.node.setAttribute('class', ex.has(i) ? 'pv removed' : (shaded.has(i) ? 'pv shaded' : 'pv'));
-      if (heat && !ex.has(i)) p.node.style.fill = heatColor(heat[i]);
-      else p.node.style.fill = '';
+      p.node.style.fill = '';
     });
     renderLight(pos, getDayN(), shaded, ex);
     renderStage(pos, shaded, idxs);
@@ -515,21 +437,13 @@
         en: ft + '. The sun is ' + al + '° high, toward the ' + dn + '. ' + ns + ' of ' + nt + ' modules are shaded.'
       });
     }
-    renderTable(lat, decl);
-    renderConcl(lat, decl, shaded, idxs);
+    renderTakeaway(pos, shaded, idxs, excludedFor(state.city));
   }
 
   document.querySelectorAll('input[name="city"], input[name="day"], input[name="layout"]').forEach(function (inp) {
     inp.addEventListener('change', function () {
       if (inp.checked) { state[inp.name] = inp.value; render(); }
     });
-  });
-  var heatToggle = document.getElementById('heat-toggle');
-  if (heatToggle) heatToggle.addEventListener('change', function () {
-    state.heat = heatToggle.checked;
-    var lg = document.getElementById('heat-legend');
-    if (lg) lg.hidden = !state.heat;
-    render();
   });
   /* v3.15: thanh kéo giờ — cập nhật bóng ngay khi kéo (gộp theo khung hình), bong bóng giờ trên nút kéo,
      kéo bằng ngón tay ở mọi điểm trên rãnh, và trên màn hẹp đặt thanh kéo ngay dưới hình mái nhà. */
@@ -600,7 +514,7 @@
   var nangSec = document.getElementById('nang') || roofSvg;
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var AUTO = { on: !reduceMotion, manualOff: reduceMotion, idle: 0, raf: 0, last: 0, lastDraw: 0, hold: 0, seen: false,
-               HOURS_PER_MS: 12 / 48000, IDLE_MS: 8000, HOLD_MS: 1600, FRAME_MS: 50 };
+               HOURS_PER_MS: 12 / 14000, IDLE_MS: 8000, HOLD_MS: 900, FRAME_MS: 50 };
   function autoRunning() { return AUTO.on && !AUTO.idle; }
   function setPlayUi() {
     if (!playBtn) return;
@@ -638,7 +552,13 @@
         syncThumb(); render();
       }
     }
-    if (AUTO.hold <= 0 && state.t >= tMax) { state.t = tMin; tInput.value = String(tMin); syncThumb(); render(); }
+    if (AUTO.hold <= 0 && state.t >= tMax) {
+      var si = 0;
+      SEASONS.forEach(function (sv, i) { if (sv.key === state.day) si = i; });
+      state.day = SEASONS[(si + 1) % SEASONS.length].key;
+      document.querySelectorAll('input[name="day"]').forEach(function (inp) { inp.checked = inp.value === state.day; });
+      state.t = tMin; tInput.value = String(tMin); syncThumb(); render();
+    }
     AUTO.raf = requestAnimationFrame(autoFrame);
   }
   function autoStart() {
@@ -673,13 +593,21 @@
       if (autoRunning()) { AUTO.on = false; AUTO.manualOff = true; autoStop(); }
       else { AUTO.on = true; AUTO.manualOff = false; autoStart(); }
     });
+    document.querySelectorAll('input[name="day"]').forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        if (!inp.checked) return;
+        clearTimeout(AUTO.idle); AUTO.idle = 0;
+        AUTO.on = false; AUTO.manualOff = true;
+        autoStop();
+      });
+    });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { AUTO.seen = es[0].isIntersecting; if (AUTO.seen) autoStart(); }, { threshold: 0.15 }).observe(nangSec);
     } else { AUTO.seen = true; }
     document.addEventListener('visibilitychange', function () { if (!document.hidden) autoStart(); });
     setPlayUi();
     if (autoRunning()) enterAuto();
-    window.__ANDUOR_AUTO = { state: function () { return { on: AUTO.on, running: autoRunning() && !!AUTO.raf, idle: !!AUTO.idle, t: state.t, value: tInput.value, step: tInput.step, seen: AUTO.seen, reduce: reduceMotion }; },
+    window.__ANDUOR_AUTO = { state: function () { return { on: AUTO.on, running: autoRunning() && !!AUTO.raf, idle: !!AUTO.idle, t: state.t, day: state.day, layout: state.layout, city: state.city, value: tInput.value, step: tInput.step, seen: AUTO.seen, reduce: reduceMotion }; },
       IDLE_MS: AUTO.IDLE_MS, setIdle: function (ms) { AUTO.IDLE_MS = ms; } };
   }
   render();
@@ -689,7 +617,6 @@
 
 
   document.addEventListener('anduor-lang', function () {
-    tableKey = '';
     refreshBi();
     render();
   });

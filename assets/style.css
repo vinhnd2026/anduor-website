@@ -1180,3 +1180,61 @@ a{color:var(--blue)}
 .hero-full::after{display:none}
 @media (min-width:900px){.hero-bg-pic img{height:92%;object-position:center top}}
 @media (min-width:900px){.hero-full{min-height:660px;padding-block:104px 44px}}
+
+/* ===== v4.5 Nắng/bóng một khung: ảnh thật trái, mô phỏng phải, tự chạy 4 mùa ===== */
+#nang{padding-block:28px}
+.nang-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:12px}
+.nang-head .headline{margin-top:4px;font-size:34px;line-height:40px}
+.nang-intro{max-width:520px;margin:0;font-size:17px;line-height:26px;color:#4A4A4A}
+.nang-frame{background:#FFFFFF;border:1px solid var(--line);border-radius:12px;padding:14px 20px 14px}
+.nang-controls{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-bottom:12px}
+.nang-group{border:0;margin:0;padding:0;display:flex;align-items:center;gap:8px;min-width:0}
+.nang-group legend{float:left;padding:0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B6B6B}
+.nang-controls .seg{gap:6px}
+.nang-controls .seg input+span{min-height:36px;padding:0 11px;font-size:13.5px}
+.nang-controls .seg-region input+span{flex-direction:row;gap:4px;padding:0 11px;line-height:20px}
+.nang-controls .seg-region .rg{font-size:14px}
+.nang-controls .seg-region .rg-city{font-size:13px;color:#6B6B6B}
+.nang-controls .seg-region input:checked+span .rg-city{color:rgba(255,255,255,.75)}
+.nang-play{margin-left:auto;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border:1.5px solid #1A1A1A;border-radius:999px;background:#1A1A1A;color:#FFFFFF;font:700 14px/20px var(--font);cursor:pointer}
+.nang-play:hover{background:#333333}
+.nang-play[hidden]{display:none}
+.nang-play svg{width:11px;height:11px;fill:currentColor}
+.nang-play[data-state="on"] .ic-play{display:none}
+.nang-play[data-state="off"] .ic-pause{display:none}
+.nang-play[data-state="on"] [data-when="off"]{display:none}
+.nang-play[data-state="off"] [data-when="on"]{display:none}
+.nang-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:stretch}
+.nang-photo{position:relative;margin:0;border-radius:8px;overflow:hidden;min-height:360px}
+.nang-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.nang-photo figcaption{position:absolute;left:14px;right:14px;bottom:14px;padding:10px 14px;border-radius:6px;background:rgba(10,10,10,.72);color:#FFFFFF;font-size:14px;line-height:20px;font-weight:600}
+.nang-sim{min-width:0}
+.nang-sim-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.season-label{margin:0;font-size:20px;line-height:26px;font-weight:800;color:#1A1A1A}
+.nang-sim .stage-count{position:static;margin:0;padding:7px 14px;font-size:14px;line-height:20px;white-space:nowrap}
+.nang-sim .sun-arc{width:min(400px,100%);margin:0 auto}
+.nang-sim .stage-plan{padding:10px 14px 8px}
+.nang-sim .stage-plan .plot{width:auto;height:238px;max-width:100%;margin-inline:auto}
+.nang-sim .stage-plan .legend{margin-top:6px;gap:6px 16px;font-size:12.5px;justify-content:center}
+.nang-sim .stage-plan figcaption{margin-top:5px;font-size:12.5px;line-height:18px;text-align:center}
+.nang-sim .time--stage{margin-top:10px}
+.nang-sim .time-row{display:flex;justify-content:space-between;align-items:center}
+.nang-sim .ctl-label{margin:0}
+.nang-sim #t-out{font-weight:800;font-variant-numeric:tabular-nums}
+.nang-bottom{display:flex;justify-content:space-between;align-items:center;gap:28px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.nang-takeaway{margin:0;font-size:16px;line-height:23px;font-weight:700;color:#1A1A1A}
+.nang-survey{margin:3px 0 0;font-size:14.5px;line-height:21px;color:#6B6B6B}
+.nang-bottom .btn{flex:none;white-space:nowrap}
+@media (max-width:899px){
+  #nang{padding-block:36px}
+  .nang-head{display:block}
+  .nang-intro{margin-top:10px}
+  .nang-grid{grid-template-columns:1fr}
+  .nang-photo{min-height:0;aspect-ratio:2/1}
+  .nang-sim .stage-plan .plot{width:100%;height:auto}
+  .nang-bottom{display:block}
+  .nang-bottom .btn{margin-top:14px}
+  .nang-play{margin-left:0}
+}
+
+.nang-sim #t-out{display:none}
