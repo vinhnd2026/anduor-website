@@ -289,20 +289,14 @@
     svgEl('path', { d: 'M' + a[0] + ' ' + b[1] + ' L' + (a[0] + 6) + ' ' + (b[1] + 6) + ' L' + (b[0] + 6) + ' ' + (b[1] + 6) + ' L' + b[0] + ' ' + b[1] + ' Z', 'class': 'obst-side' }, roof);
     svgEl('path', { d: 'M' + b[0] + ' ' + a[1] + ' L' + (b[0] + 6) + ' ' + (a[1] + 6) + ' L' + (b[0] + 6) + ' ' + (b[1] + 6) + ' L' + b[0] + ' ' + b[1] + ' Z', 'class': 'obst-side' }, roof);
     svgEl('rect', { x: a[0], y: a[1], width: b[0] - a[0], height: b[1] - a[1], rx: 4, 'class': 'obst obst-top' }, roof);
-    var tl = svgEl('text', { x: (a[0] + b[0]) / 2, y: b[1] - 7, 'text-anchor': 'middle', 'class': 'obst-label' }, roof);
-    biText(tl, { vi: 'Tum thang', en: 'Stair well' });
     var bon = OBST[1].circle, bc = px(bon.x, bon.y);
     svgEl('circle', { cx: bc[0] + 2, cy: bc[1] + 3, r: bon.r * S, 'class': 'obst-side' }, roof);
     svgEl('circle', { cx: bc[0], cy: bc[1], r: bon.r * S, 'class': 'obst obst-top' }, roof);
     svgEl('circle', { cx: bc[0] - 3.5, cy: bc[1] - 3.5, r: bon.r * S * 0.42, 'class': 'tank-hi' }, roof);
-    var bl = svgEl('text', { x: bc[0], y: 30, 'text-anchor': 'middle', 'class': 'obst-label' }, roof);
-    biText(bl, { vi: 'Bồn nước', en: 'Water tank' });
     /* Kim thu sét: nét mảnh + chấm tròn trung tính ở đầu kim. */
     var kim = OBST[2].circle, kc = px(kim.x, kim.y);
     svgEl('line', { x1: kc[0], y1: kc[1], x2: kc[0] - 7, y2: kc[1] - 16, 'class': 'rod-line' }, roof);
     svgEl('circle', { cx: kc[0] - 7, cy: kc[1] - 16, r: 2.6, 'class': 'rod-tip' }, roof);
-    var kl = svgEl('text', { x: kc[0] - 16, y: 30, 'text-anchor': 'end', 'class': 'obst-label' }, roof);
-    biText(kl, { vi: 'Kim thu sét', en: 'Lightning rod' });
   })();
   /* Đĩa mặt trời thường (không phải dấu logo), vẽ trên cùng; vị trí cập nhật trong renderLight
      theo quỹ đạo elip quanh mái, luôn nằm trọn trong viewBox đã mở rộng lề. */

@@ -150,7 +150,6 @@ summary::-webkit-details-marker{display:none}
 .shadow{fill:var(--shade)}
 .obst{fill:#a79cc0}.obst-top{fill:#cfc7de;stroke:rgba(36,20,58,.25);stroke-width:.8}.obst-side{fill:#7e739c}.tank-hi{fill:rgba(255,255,255,.55)}.rod-line{stroke:#5B5370;stroke-width:1.6;stroke-linecap:round}.rod-tip{fill:#5B5370}.sun-glow{pointer-events:none}.sun-disc{stroke:#E94E1B;stroke-width:1.6;pointer-events:none}.sun-core{fill:#FFF3D6;pointer-events:none}
 .rod{fill:var(--ink);stroke:var(--surface-raised);stroke-width:1.5}
-.obst-label{fill:var(--ink);font:600 10.5px var(--font)}
 .leader{stroke:var(--ink-muted);stroke-width:1}
 .north{fill:none;stroke:var(--ink-muted);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .status{margin-top:24px;font-weight:600;font-size:16px;line-height:26px}
@@ -1201,15 +1200,12 @@ a{color:var(--blue)}
 .nang-sim{min-width:0}
 .nang-sim-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .season-label{margin:0;font-size:20px;line-height:26px;font-weight:800;color:#1A1A1A}
-.nang-sim .stage-count{position:static;display:inline-flex;align-items:center;gap:9px;margin:0;padding:8px 16px 8px 13px;border-radius:999px;background:#FFFFFF;border:1.5px solid #D8DEE9;box-shadow:0 4px 14px rgba(36,20,58,.10);color:#1A1A1A;white-space:nowrap;transition:background-color 1.4s ease,border-color 1.4s ease}
-.chip-ic{width:23px;height:23px;flex:none}
-.chip-ic-panel{fill:#24407c}
-.chip-ic-shade{fill:rgba(10,10,26,.55)}
-.chip-ic-grid{stroke:rgba(255,255,255,.65);stroke-width:1;fill:none}
-.chip-time{font-size:15px;line-height:1;font-weight:700;color:#5B5370;font-variant-numeric:tabular-nums}
-.chip-sep{width:1.5px;height:22px;border-radius:2px;background:currentColor;opacity:.18}
-.chip-num{font-size:25px;line-height:1;font-weight:800;color:#E94E1B;font-variant-numeric:tabular-nums}
-.chip-label{font-size:14.5px;line-height:1.25;font-weight:600;color:#333333}
+/* Chip đếm tấm: khung cố định 368×43 (đủ cho dòng đêm dài nhất) để giờ/số tấm đổi không làm khung hay phần xung quanh xê dịch */
+.nang-sim .stage-count{position:static;display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:none;box-sizing:border-box;width:368px;max-width:100%;height:43px;margin:0;padding:0 14px;border-radius:999px;background:#FFFFFF;border:1.5px solid #D8DEE9;box-shadow:0 4px 14px rgba(36,20,58,.10);color:#1A1A1A;white-space:nowrap;transition:background-color 1.4s ease,border-color 1.4s ease}
+.chip-time{flex:none;width:44px;text-align:center;font-size:15px;line-height:1;font-weight:700;color:#5B5370;font-variant-numeric:tabular-nums}
+.chip-sep{flex:none;width:1.5px;height:22px;border-radius:2px;background:currentColor;opacity:.18}
+.chip-num{flex:none;width:32px;text-align:center;font-size:25px;line-height:1;font-weight:800;color:#E94E1B;font-variant-numeric:tabular-nums}
+.chip-label{flex:none;font-size:14.5px;line-height:1.25;font-weight:600;color:#333333;font-variant-numeric:tabular-nums}
 .nang-sim .nang-sim .stage-plan{padding:16px 18px 12px;border-radius:16px;transition:background-color 1.4s ease}
 .nang-sim .stage-plan .plot{width:auto;height:338px;max-width:100%;margin-inline:auto}
 .nang-sim .stage-plan .legend{margin-top:6px;gap:6px 16px;font-size:12.5px;justify-content:center}
@@ -1223,6 +1219,8 @@ a{color:var(--blue)}
 @media (max-width:899px){
   #nang{padding-block:36px}
   .nang-grid{grid-template-columns:1fr}
+  .nang-sim-top{flex-wrap:wrap}
+  .nang-sim .stage-count{width:min(368px,100%)}
   .nang-sim .stage-plan .plot{width:100%;height:auto}
   .nang-bottom{display:block}
   .nang-bottom .btn{margin-top:14px}
