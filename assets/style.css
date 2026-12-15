@@ -1333,3 +1333,49 @@ a{color:var(--blue)}
 @media (max-width:479px){
   .topbar-in span:last-child{display:none}
 }
+
+/* ===== Header dính kiểu Squarespace (15/12): kéo xuống vẫn thấy logo, menu, CTA.
+   Thanh trên cùng (điện thoại/email) cuộn đi, chỉ header chính dính ở top:0.
+   Trang chủ: header trong suốt phủ hero lúc đầu, cuộn xuống nền đặc + bóng đổ.
+   Chiều cao header không đổi khi dính nên không nhảy bố cục. ===== */
+.hd{z-index:50;transition:background-color .25s ease,box-shadow .25s ease,border-color .25s ease}
+.hd.hd-scrolled{box-shadow:0 6px 24px rgba(26,26,26,.14)}
+.home .hd{position:sticky;top:0;margin-bottom:-81px}
+.home .hd.hd-scrolled{background:rgba(26,26,26,.97);border-bottom:1px solid #333}
+[id]{scroll-margin-top:88px}
+@media (max-width:760px){
+  .home .hd{margin-bottom:-76px}
+  .hd.hd-hidden{transform:none}
+  [id]{scroll-margin-top:64px}
+}
+@media (prefers-reduced-motion:reduce){.hd{transition:none}}
+
+/* ===== Footer kiểu Squarespace + chọn ngôn ngữ (15/12): hàng cuối gồm
+   bản quyền, link chính sách/điều khoản và chọn Tiếng Việt | English. ===== */
+.ft-bottom{gap:14px 36px}
+.ft-lang{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid rgba(255,255,255,.28);border-radius:999px;font-size:14px;line-height:20px;color:rgba(255,255,255,.6)}
+.ft-lang a{color:rgba(255,255,255,.82);text-decoration:none;font-weight:600}
+.ft-lang a:hover{color:var(--yellow);text-decoration:underline}
+.ft-lang [aria-current="true"]{color:#FFFFFF;font-weight:700}
+@media (max-width:760px){
+  .ft{padding-block:56px 32px}
+  .ft-bottom{flex-direction:column;align-items:flex-start}
+}
+
+/* ===== Hiệu ứng chuyển động nội dung kiểu Squarespace (15/12): hiện dần +
+   trượt nhẹ lên khi cuộn tới, thẻ/ảnh hover nhấc nhẹ. Chỉ ẩn khi JS chạy
+   (html.js-reveal do JS gắn), tắt hẳn với prefers-reduced-motion. ===== */
+html.js-reveal .rv{opacity:0;transform:translateY(26px);transition:opacity .75s ease,transform .75s cubic-bezier(.22,.61,.36,1)}
+html.js-reveal .rv.in{opacity:1;transform:none}
+.sol-card,.adv-card,.blog-card,.prod-card,.art-card{transition:transform .35s ease,box-shadow .35s ease}
+.sol-card:hover,.adv-card:hover,.blog-card:hover,.prod-card:hover,.art-card:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(26,26,26,.14)}
+figure img{transition:transform .5s ease}
+figure:hover img{transform:scale(1.015)}
+@media (prefers-reduced-motion:reduce){
+  html.js-reveal .rv{opacity:1;transform:none;transition:none}
+  .sol-card,.adv-card,.blog-card,.prod-card,.art-card,figure img{transition:none}
+  .sol-card:hover,.adv-card:hover,.blog-card:hover,.prod-card:hover,.art-card:hover,figure:hover img{transform:none}
+}
+@media (max-width:760px){.row .btn{min-width:0;max-width:100%}}
+@media (max-width:760px){.concl-close .btn{white-space:normal;margin-left:0;text-align:center}}
+@media (max-width:760px){.nang-bottom .btn{white-space:normal;max-width:100%;text-align:center}}

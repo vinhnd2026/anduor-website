@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ANDUOR</title>
+
+<link id="site-css" rel="stylesheet" href="../assets/style.css?v=4.16">
+<style>
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Sans","PingFang SC","Microsoft YaHei","Noto Sans CJK JP","Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:#1A1A1A;color:#FFFFFF;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:100vh;padding:0;box-sizing:border-box;text-align:center}
+html{height:100%}
+main h1{font-size:28px;margin:0 0 8px;letter-spacing:.04em}
+main p{margin:0 0 24px;font-size:15px;line-height:24px}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 20px;box-sizing:border-box;width:100%}
+.ft{text-align:left}
+main a{display:inline-block;padding:10px 22px;border-radius:4px;background:#F1B625;color:#1A1A1A;font-weight:700;text-decoration:none}
+main a:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
+</style>
+<link rel="alternate" hreflang="vi" href="https://anduor.com/404.html">
+<link rel="alternate" hreflang="en" href="https://anduor.com/en/404.html">
+<link rel="alternate" hreflang="x-default" href="https://anduor.com/404.html">
+</head>
+<body>
+<main>
+<h1>ANDUOR</h1>
+<p>404 · Page not found</p>
+<a id="home" href="./index.html">Home</a>
+</main>
+<footer class="ft">
+<div class="wrap">
+<div class="ft-cols">
+<div class="ft-col ft-col-brand">
+<a class="brand" href="index.html"><img class="logo logo-on-night" src="../assets/brand/anduor-logo-on-night.svg" width="367" height="120" alt="ANDUOR"></a>
+<p class="ft-intro">Two lights, one energy.</p>
+<p class="small ft-about">ANDUOR designs and integrates solar power and battery storage for homes and commercial and industrial sites. Capacity is calculated from electricity bills.</p>
+<p class="small">Phone: <a href="tel:+84976350466">+84 976 350 466</a><br>Email: <a href="mailto:ANDUOR.Energy@gmail.com">ANDUOR.Energy@gmail.com</a></p>
+</div>
+<nav class="ft-col" aria-label="Links">
+<h3 class="ft-title">Links</h3>
+<a href="triet-ly.html">Philosophy</a>
+<a href="index.html#quy-trinh">Process</a>
+<a href="index.html#hoi-dap">FAQ</a>
+<a href="bai-viet/index.html">Articles</a>
+<a href="index.html#contact">Contact</a>
+</nav>
+<nav class="ft-col" aria-label="Services">
+<h3 class="ft-title">Services</h3>
+<a href="index.html#ci">C&amp;I solar power</a>
+<a href="index.html#solar">Home solar power</a>
+<a href="index.html#bess">BESS battery storage</a>
+<a href="bai-viet/mat-dien-he-nao-con-chay.html">Advanced off-grid</a>
+</nav>
+<div class="ft-col">
+<h3 class="ft-title">Contact</h3>
+<p class="small">CÔNG TY TNHH NĂNG LƯỢNG ANDUOR<br>45 Thạch Thị Thanh, Tân Định Ward,<br>Ho Chi Minh City, Vietnam</p>
+<p class="small">Enterprise code: 0319800794,<br>first registered on 18/11/2026</p>
+<p class="small">Feedback and complaints:<br><a href="mailto:ANDUOR.Energy@gmail.com">ANDUOR.Energy@gmail.com</a></p>
+</div>
+</div>
+<div class="ft-bottom">
+<p class="caption">© 2026 ANDUOR ENERGY COMPANY LIMITED. Reference information, not legal advice. Legal information updated to 11/12/2026. This English version is a reference translation; the Vietnamese version prevails in case of any discrepancy.</p>
+<nav class="ft-links small">
+<a href="chinh-sach-bao-mat.html">Privacy Policy</a>
+<a href="dieu-khoan.html">Terms of Use</a>
+</nav>
+<nav class="ft-lang" aria-label="Language / Ngôn ngữ"><a href="../404.html" hreflang="vi" lang="vi">Tiếng Việt</a><span aria-hidden="true">|</span><span aria-current="true">English</span></nav>
+</div>
+</div>
+</footer>
+<script>
+/* GitHub Pages trả trang này cho mọi đường dẫn sai, kể cả thư mục con: tính lại gốc trang. */
+(function () {
+  var p = location.pathname, base = '/';
+  if (/\.github\.io$/i.test(location.hostname)) { var m = /^\/[^\/]+\//.exec(p); if (m) base = m[0]; }
+  else if (p.indexOf('/anduor-website/') === 0) { base = '/anduor-website/'; }
+  document.getElementById('home').href = base + 'en/index.html';
+  var css = document.getElementById('site-css');
+  if (css) css.href = base + 'assets/style.css?v=4.16';
+  var nodes = document.querySelectorAll('footer a[href], footer img[src]');
+  for (var i = 0; i < nodes.length; i++) {
+    var attr = nodes[i].tagName === 'IMG' ? 'src' : 'href';
+    var v = nodes[i].getAttribute(attr);
+    if (v && !/^(#|tel:|mailto:|https?:|\/)/.test(v)) { var vv = v.replace(/^\.\//, ''); nodes[i].setAttribute(attr, vv.indexOf('../') === 0 ? base + vv.slice(3) : base + 'en/' + vv); }
+  }
+})();
+</script>
+</body>
+</html>

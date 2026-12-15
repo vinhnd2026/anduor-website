@@ -48,7 +48,7 @@
   }
 
   var lg = null; /* Không còn nút chuyển ngôn ngữ. */
-  var start = 'vi'; /* Chỉ tiếng Việt. */
+  var start = (h.dataset.lang === 'en' || h.lang === 'en') ? 'en' : 'vi'; /* Ngôn ngữ theo trang: /en/ là tiếng Anh. */
   applyLang(start);
   if (lg) {
     lg.addEventListener('click', function (e) {
@@ -929,4 +929,34 @@
         });
     });
   }
+})();
+
+/* Scroll reveal kiểu Squarespace: khối nội dung hiện dần khi cuộn tới.
+   Không chạy khi prefers-reduced-motion; không có JS thì nội dung hiện đủ
+   (CSS chỉ ẩn dưới html.js-reveal). Không chạm phần nắng/bóng tự chạy. */
+(function () {
+  'use strict';
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var d = document;
+  var sel = 'main section .eyebrow, main section .headline, main section .lead, ' +
+    '.sol-card, .adv-card, .blog-card, .prod-card, .art-card, .stat-row > *, ' +
+    'main figure, .step, .faq details, .article > *, .cta-box';
+  var els = Array.prototype.slice.call(d.querySelectorAll(sel));
+  if (!els.length) return;
+  d.documentElement.classList.add('js-reveal');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '10000px 0px -6% 0px' }); /* lề trên lớn: khối đã cuộn qua cũng hiện */
+  els.forEach(function (el, i) {
+    el.classList.add('rv');
+    /* So le nhẹ theo vị trí trong nhóm anh em, tối đa 3 bậc. */
+    var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+    el.style.transitionDelay = (Math.min(sibs, 3) * 70) + 'ms';
+    io.observe(el);
+  });
+  /* Lưới an toàn: sau 12 giây hiện hết, phòng observer lỗi. */
+  setTimeout(function () { els.forEach(function (el) { el.classList.add('in'); }); }, 12000);
 })();

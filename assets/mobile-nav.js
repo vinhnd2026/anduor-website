@@ -1,7 +1,7 @@
 /* v3.14 — Menu gọn cho điện thoại (≤ 760px). Máy tính giữ nguyên.
    - Thêm nút ☰ vào thanh đầu trang; menu mở thành bảng thả xuống, thứ tự mục giữ nguyên (Triết lý đứng đầu).
    - Đóng khi chọn mục, bấm ra ngoài, hoặc nhấn Esc (trả con trỏ về nút ☰).
-   - Đầu trang ẩn khi cuộn xuống, hiện lại khi cuộn lên (chỉ trên điện thoại).
+   - Header dính trên cùng khi cuộn (kiểu Squarespace), nền đặc lại sau khi qua thanh trên cùng.
    - Chạy lại sau mỗi lần chuyển trang trong khung; listener cấp document/window chỉ gắn một lần. Không dùng vh. */
 (function () {
   'use strict';
@@ -61,20 +61,20 @@
       if ((e.key === 'Escape' || e.key === 'Esc') && X.hd && X.hd.classList.contains('mnav-open')) { e.preventDefault(); X.setOpen(false, true); }
     });
     d.addEventListener('anduor-lang', function () { var X = window.__ANDUOR_MNAV; if (X.label) X.label(); });
-    var lastY = window.pageYOffset || 0, ticking = false;
+    /* Header dính kiểu Squarespace: luôn hiện khi cuộn; qua khỏi thanh trên
+       cùng thì thêm .hd-scrolled để nền đặc lại + bóng đổ (xem style.css). */
+    var ticking = false;
+    function onScroll() {
+      var X = window.__ANDUOR_MNAV, el = X.hd, y = window.pageYOffset || 0;
+      if (!el) return;
+      el.classList.remove('hd-hidden');
+      el.classList.toggle('hd-scrolled', y > 24);
+    }
     window.addEventListener('scroll', function () {
       if (ticking) return; ticking = true;
-      (window.requestAnimationFrame || setTimeout)(function () {
-        ticking = false;
-        var X = window.__ANDUOR_MNAV, el = X.hd, y = window.pageYOffset || 0;
-        if (!el) return;
-        if (!mobile() || el.classList.contains('mnav-open')) { el.classList.remove('hd-hidden'); lastY = y; return; }
-        if (y < 80) el.classList.remove('hd-hidden');
-        else if (y > lastY + 6) el.classList.add('hd-hidden');
-        else if (y < lastY - 6) el.classList.remove('hd-hidden');
-        if (Math.abs(y - lastY) > 6) lastY = y;
-      });
+      (window.requestAnimationFrame || setTimeout)(function () { ticking = false; onScroll(); });
     }, { passive: true });
+    onScroll();
     window.addEventListener('resize', function () { var X = window.__ANDUOR_MNAV; if (!mobile() && X.hd) { X.hd.classList.remove('hd-hidden'); if (X.hd.classList.contains('mnav-open')) X.setOpen(false); } });
   }
   /* Hiện lại đầu trang khi bàn phím đưa con trỏ vào đó. */

@@ -40,12 +40,12 @@
     dong: {vi:'đông chí', en:'December solstice'}
   };
   var SEASONS = [
-    { key: 'xuan', label: 'Mùa xuân · Xuân phân 20/3' },
-    { key: 'he', label: 'Mùa hè · Hạ chí 21/6' },
-    { key: 'thu', label: 'Mùa thu · Thu phân 23/9' },
-    { key: 'dong', label: 'Mùa đông · Đông chí 21/12' }
+    { key: 'xuan', label: { vi: 'Mùa xuân · Xuân phân 20/3', en: 'Spring · March equinox, 20 Mar' } },
+    { key: 'he', label: { vi: 'Mùa hè · Hạ chí 21/6', en: 'Summer · June solstice, 21 Jun' } },
+    { key: 'thu', label: { vi: 'Mùa thu · Thu phân 23/9', en: 'Autumn · September equinox, 23 Sep' } },
+    { key: 'dong', label: { vi: 'Mùa đông · Đông chí 21/12', en: 'Winter · December solstice, 21 Dec' } }
   ];
-  function seasonLabel(key) { for (var i = 0; i < SEASONS.length; i++) if (SEASONS[i].key === key) return SEASONS[i].label; return ''; }
+  function seasonLabel(key) { for (var i = 0; i < SEASONS.length; i++) if (SEASONS[i].key === key) return SEASONS[i].label[lang()]; return ''; }
   function lang(){ var l = document.documentElement.dataset.lang; return l === 'en' ? 'en' : 'vi'; }
   function cityName(key){ return CITIES[key].name[lang()]; }
   function vnNow() { return new Date(Date.now() + 7 * 3600 * 1000); }
@@ -433,17 +433,17 @@
       if (pos.alt > 0.5) {
         chipNum.textContent = String(shaded.size);
         chipNum.style.display = '';
-        chipLabel.textContent = 'trong ' + idxs.length + ' tấm đang bị che';
+        chipLabel.textContent = pick({ vi: 'trong ' + idxs.length + ' tấm đang bị che', en: 'of ' + idxs.length + ' modules shaded' });
       } else {
         chipNum.style.display = 'none';
         chipLabel.textContent = state.t >= 12
-          ? 'Mặt trời đã lặn — pin lưu trữ cấp điện'
-          : 'Mặt trời chưa lên — pin lưu trữ cấp điện';
+          ? pick({ vi: 'Mặt trời đã lặn — pin lưu trữ cấp điện', en: 'Sun has set — battery storage takes over' })
+          : pick({ vi: 'Mặt trời chưa lên — pin lưu trữ cấp điện', en: 'Sun not up yet — battery storage takes over' });
       }
     } else {
       stageCount.textContent = pos.alt > 0.5
-        ? fmtTime(state.t) + ' · ' + shaded.size + ' trong ' + idxs.length + ' tấm đang bị che'
-        : fmtTime(state.t) + (state.t >= 12 ? ' · Mặt trời đã lặn — pin lưu trữ cấp điện' : ' · Mặt trời chưa lên — pin lưu trữ cấp điện');
+        ? fmtTime(state.t) + ' · ' + shaded.size + pick({ vi: ' trong ' + idxs.length + ' tấm đang bị che', en: ' of ' + idxs.length + ' modules shaded' })
+        : fmtTime(state.t) + (state.t >= 12 ? pick({ vi: ' · Mặt trời đã lặn — pin lưu trữ cấp điện', en: ' · Sun has set — battery storage takes over' }) : pick({ vi: ' · Mặt trời chưa lên — pin lưu trữ cấp điện', en: ' · Sun not up yet — battery storage takes over' }));
     }
   }
   // --- Một dòng kết luận bằng lời thường, số lấy từ mô hình ---
@@ -457,12 +457,12 @@
     var txt;
     if (pos.alt <= 0.5) {
       txt = state.t >= 12
-        ? 'Mặt trời đã lặn — ban đêm pin lưu trữ giữ điện cho nhà.'
-        : 'Mặt trời chưa lên — bóng sẽ chạy qua mái khi nắng lên.';
+        ? pick({ vi: 'Mặt trời đã lặn — ban đêm pin lưu trữ giữ điện cho nhà.', en: 'The sun has set — at night, battery storage keeps the home powered.' })
+        : pick({ vi: 'Mặt trời chưa lên — bóng sẽ chạy qua mái khi nắng lên.', en: 'The sun is not up yet — shadows will cross the roof as it rises.' });
     } else if (state.layout === 'avoid') {
-      txt = 'Cách xếp này bỏ những chỗ hay bị che vào giờ nắng chính 9–15 giờ, nên ít tấm hơn nhưng tấm còn lại được nắng tốt hơn.';
+      txt = pick({ vi: 'Cách xếp này bỏ những chỗ hay bị che vào giờ nắng chính 9–15 giờ, nên ít tấm hơn nhưng tấm còn lại được nắng tốt hơn.', en: 'This layout drops the spots often shaded in the main sun hours, 9:00–15:00, so there are fewer modules but the rest get better sun.' });
     } else {
-      txt = 'Bấm “Xếp tránh bóng” để bỏ những chỗ hay bị che vào giờ nắng chính 9–15 giờ.';
+      txt = pick({ vi: 'Bấm “Xếp tránh bóng” để bỏ những chỗ hay bị che vào giờ nắng chính 9–15 giờ.', en: 'Tap “Avoid shade” to drop the spots often shaded in the main sun hours, 9:00–15:00.' });
     }
     el.textContent = txt;
   }
