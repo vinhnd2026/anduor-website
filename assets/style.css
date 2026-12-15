@@ -1514,3 +1514,58 @@ html[lang="en"] .hd .hdr-cta{padding:0 16px}
   .art-card .art-meta{margin-inline:16px;flex-wrap:nowrap;gap:6px}
   .art-card .art-meta span{padding:6px 8px;font-size:11px}
 }
+
+/* ===== Header một hàng + bảng chọn nền đen (15/12): nút gửi hóa đơn cùng
+   dòng với logo/menu/chọn ngôn ngữ, không rớt xuống dòng hai; header nền
+   đen nên panel Bài viết + panel ngôn ngữ cũng nền đen, chữ trắng. ===== */
+@media (min-width:900px){
+  .hd .bar{flex-wrap:nowrap;gap:0 18px}
+  .hd .brand{flex:none}
+  .hd .nav{flex:none;gap:20px;white-space:nowrap}
+  .hd .hdr-cta{flex:none;white-space:nowrap;margin-left:0}
+}
+@media (max-width:1240px){
+  .hd .bar{gap:0 12px}
+  .hd .nav{gap:14px}
+  .hd .nav a{font-size:13px}
+  .hd .logo{width:128px}
+  .hd .hdr-cta{padding:0 16px}
+}
+@media (max-width:1080px){
+  .hd .nav{gap:11px}
+  .hd .nav a{font-size:12.5px;letter-spacing:.03em}
+  .hd .logo{width:114px}
+  .hd-lang-full{display:none}
+  .hd-lang-short{display:inline}
+  .hd-lang-btn{gap:5px;padding:0 8px;font-size:13px}
+  .hd .hdr-cta{padding:0 14px;font-size:12.5px}
+}
+/* Panel xổ xuống nền đen khớp header */
+.nav-panel{background:#1A1A1A;border:1px solid #333;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.hd .nav .nav-panel-item,.home .hd .nav .nav-panel-item{color:#FFFFFF!important}
+.hd .nav .nav-panel-item:hover,.hd .nav .nav-panel-item:focus-visible,
+.home .hd .nav .nav-panel-item:hover,.home .hd .nav .nav-panel-item:focus-visible{background:rgba(255,255,255,.12);text-decoration:none}
+.hd .nav .nav-panel-all{border-top:1px solid #333;color:var(--yellow)!important}
+.hd-lang-panel{background:#1A1A1A;border:1px solid #333;box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.hd-lang-item{color:#FFFFFF}
+a.hd-lang-item:hover,a.hd-lang-item:focus-visible{background:rgba(255,255,255,.12)}
+.hd-lang-check{color:var(--yellow)}
+@media (max-width:760px){
+  /* Điện thoại: nút gửi hóa đơn vẫn cùng hàng header (logo + VI/EN + nút + ☰) */
+  .hd .hdr-cta,.home .hd .hdr-cta{display:inline-flex;min-height:40px;padding:0 13px;font-size:12.5px}
+  .hd .bar{gap:0 8px}
+  .hd-lang{margin-left:auto}
+}
+@media (max-width:430px){
+  .hd .logo{width:96px}
+  .hd .hdr-cta,.home .hd .hdr-cta{padding:0 11px;font-size:12px}
+}
+@media (max-width:1100px){
+  .nang-sim-top{flex-wrap:wrap;row-gap:8px}
+}
+@media (max-width:430px){
+  .hd .logo{width:84px}
+  .hd-lang-btn{padding:0 6px;gap:4px}
+  .hd .hdr-cta,.home .hd .hdr-cta{padding:0 10px;font-size:11.5px}
+  .hd .bar{gap:0 6px}
+}
