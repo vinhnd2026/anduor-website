@@ -1569,3 +1569,11 @@ a.hd-lang-item:hover,a.hd-lang-item:focus-visible{background:rgba(255,255,255,.1
   .hd .hdr-cta,.home .hd .hdr-cta{padding:0 10px;font-size:11.5px}
   .hd .bar{gap:0 6px}
 }
+
+/* ===== Chọn ngôn ngữ bên phải nút gửi hóa đơn (15/12): thứ tự header
+   logo, menu, nút Gửi hóa đơn, chọn ngôn ngữ ở ngoài cùng bên phải.
+   Điện thoại: logo, nút, VI/EN, ☰ — bỏ margin-left:auto của .hd-lang
+   (logo đã có margin-right:auto) để nút không bị đẩy ra giữa hàng. ===== */
+@media (max-width:760px){
+  .hd-lang{margin-left:0}
+}
